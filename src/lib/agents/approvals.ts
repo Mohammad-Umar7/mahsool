@@ -171,14 +171,15 @@ async function apply(db: Db, approval: Approval, action: ApprovalAction): Promis
     case "publish_listing": {
       await db
         .update(products)
-        .set({ status: "live", updatedBy: "farmer", updatedAt: new Date() })
+        // updatedBy is left alone: it still names the run that wrote the listing.
+        .set({ status: "live", updatedAt: new Date() })
         .where(and(eq(products.id, action.productId), eq(products.farmId, approval.farmId)));
       return { en: "The listing is now on sale.", ar: "المنتج معروض للبيع الآن." };
     }
     case "price_change": {
       await db
         .update(products)
-        .set({ priceFils: action.priceFils, updatedBy: "farmer", updatedAt: new Date() })
+        .set({ priceFils: action.priceFils, updatedBy: approval.runId ?? "farmer", updatedAt: new Date() })
         .where(and(eq(products.id, action.productId), eq(products.farmId, approval.farmId)));
       return { en: "The new price is live.", ar: "السعر الجديد معروض الآن." };
     }
