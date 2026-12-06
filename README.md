@@ -44,7 +44,7 @@ flowchart LR
 | | Where |
 |---|---|
 | A farm page with the family's story, today's shelf and prices in dirhams, in Arabic and English | `/en/farm/bayt-al-dabbas` |
-| A 3D date farm you can walk through: grove, majlis, falaj, drying mats, stall. Pick a bunch, sit in the majlis, change the time of day | "Walk the farm" on a farm page |
+| A 3D date farm you can walk through: grove, majlis, water tank and channels, drying mats, stall. Pick a bunch, sit in the majlis, change the time of day | "Walk the farm" on a farm page |
 | A stall QR code that opens the farm and remembers that the order came from the stall | `/api/qr/<code>` → `/ar/s/<code>` |
 | Cart, checkout (cash on delivery or bank transfer, no card data), an order page the customer can follow | `/en/cart`, `/en/order/<code>` |
 | Visit requests, one group per slot | on the farm page |
@@ -72,7 +72,7 @@ We would rather say this here than have you find it.
   email if a mail provider is configured. A message is marked sent only when
   that really happened.
 - **Speech to text is the browser's**, not ours. The desk says so. It works in
-  Chrome and Safari; typing always works.
+  browsers that have it, such as Chrome and Safari; typing always works.
 - **The 3D farm is a stylised scene**, not a survey of a real farm. The page says so.
 - **Evals have not been run yet.** The scenarios are in [`evals/run.ts`](evals/run.ts);
   the agent room shows "not run yet" until someone runs them with a key.
@@ -104,7 +104,7 @@ More in [docs/AGENTS.md](docs/AGENTS.md).
 
 ## Run it
 
-Needs Node 22 or newer.
+Needs Node 20.12 or newer.
 
 ```bash
 npm install
@@ -141,7 +141,7 @@ Claude API through `@anthropic-ai/sdk` · Vitest.
 The agent loop is ours: a small runtime in
 [`src/lib/agents/runtime.ts`](src/lib/agents/runtime.ts) that calls the Claude
 Messages API, validates every tool input, runs the guardrails, and writes each
-step down. The model sits behind a three-field interface, which is what lets
+step down. The model sits behind a one-method interface, which is what lets
 the same orchestration run under test with no network.
 
 More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
