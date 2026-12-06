@@ -119,7 +119,7 @@ export async function seedDemo(db: Db): Promise<void> {
         bioAr: guide.bioAr,
         isDemo: true,
       })),
-    );
+    ).onConflictDoNothing();
 
     await tx.insert(customers).values(
       SEED_CUSTOMERS.map((customer) => ({
@@ -131,7 +131,7 @@ export async function seedDemo(db: Db): Promise<void> {
         emirate: customer.emirate,
         isDemo: true,
       })),
-    );
+    ).onConflictDoNothing();
 
     await tx.insert(follows).values(
       SEED_CUSTOMERS.filter((customer) => customer.followsFarm).map((customer) => ({
