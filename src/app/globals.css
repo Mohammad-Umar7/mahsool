@@ -237,3 +237,9 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* While the visitor walks the farm, the scene owns the whole screen. */
+html[data-walking] body > header,
+html[data-walking] header.fixed {
+  display: none;
+}
