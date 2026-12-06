@@ -59,6 +59,7 @@ export type FarmLayout = {
 export const STATION_ORDER: StationKey[] = ["gate", "grove", "majlis", "water", "mats", "stall"];
 
 export const EYE_HEIGHT = 1.62;
+export const SEATED_EYE_HEIGHT = 1.02;
 
 const COLUMNS = [-37, -29, -21, -13, -5, 5, 13, 21, 29, 37];
 const ROWS = [-28, -20, -12, -4, 4, 12, 20];
@@ -84,11 +85,22 @@ const CLEARINGS: Array<{ at: [number, number]; r: number }> = [
 
 const STATIONS: Record<StationKey, Station> = {
   gate: { key: "gate", stand: [0, 29.5], look: [0, 3.2, 0] },
-  grove: { key: "grove", stand: [0.6, 1.5], look: [5, 5.4, -4] },
+  grove: { key: "grove", stand: [0.6, 0.4], look: [5, 2.9, -4] },
   majlis: { key: "majlis", stand: [-10.6, 8], look: [-17, 1.0, 8] },
   water: { key: "water", stand: [11.6, -8], look: [17, 0.4, -8] },
   mats: { key: "mats", stand: [11.8, 16], look: [17, 0.2, 16] },
   stall: { key: "stall", stand: [4.4, 27.2], look: [8.5, 1.2, 25.5] },
+};
+
+/** Sitting on the back cushion of the majlis, looking out at the grove. */
+export const MAJLIS_SEAT = {
+  path: [
+    [SPOTS.areesh[0] + 2.6, SPOTS.areesh[1]],
+    [SPOTS.areesh[0] + 1.4, SPOTS.areesh[1] + 1.15],
+    [SPOTS.areesh[0] - 1.7, SPOTS.areesh[1] + 1.15],
+    [SPOTS.areesh[0] - 2.35, SPOTS.areesh[1] + 0.55],
+  ] as Array<[number, number]>,
+  look: [SPOTS.areesh[0] + 8, 1.2, SPOTS.areesh[1] - 0.8] as [number, number, number],
 };
 
 function isCleared(x: number, z: number): boolean {
@@ -119,7 +131,8 @@ export function buildLayout(seed: number, varieties: string[]): FarmLayout {
         x,
         z,
         yaw: rng() * Math.PI * 2,
-        height: range(rng, 5.2, 8.6),
+        // Younger palms line the path, with fruit you can reach from the ground.
+        height: Math.abs(colX) <= 5 ? range(rng, 3.5, 4.5) : range(rng, 5.4, 8.8),
         girth: range(rng, 0.88, 1.16),
         crown: range(rng, 0.9, 1.14),
         variant: Math.floor(rng() * 3),
@@ -148,8 +161,10 @@ export function buildLayout(seed: number, varieties: string[]): FarmLayout {
     { minX: hx - 4.9, minZ: hz - 3.4, maxX: hx + 4.9, maxZ: hz + 3.4 },
     { minX: bx - 2.1, minZ: bz - 1.5, maxX: bx + 2.1, maxZ: bz + 1.5 },
     { minX: sx - 1.5, minZ: sz - 0.8, maxX: sx + 1.5, maxZ: sz + 0.8 },
-    // Back wall of the majlis (its open side faces east).
+    // Back wall of the majlis (its open side faces east) and its two half walls.
     { minX: ax - 3.4, minZ: az - 2.5, maxX: ax - 3.0, maxZ: az + 2.5 },
+    { minX: ax - 3.05, minZ: az - 2.3, maxX: ax + 0.05, maxZ: az - 2.14 },
+    { minX: ax - 3.05, minZ: az + 2.14, maxX: ax + 0.05, maxZ: az + 2.3 },
   ];
 
   return {
