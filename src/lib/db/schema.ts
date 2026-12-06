@@ -399,6 +399,7 @@ export const APPROVAL_KINDS = [
   "broadcast",
   "confirm_order",
   "cancel_order",
+  "confirm_visit",
 ] as const;
 export type ApprovalKind = (typeof APPROVAL_KINDS)[number];
 
