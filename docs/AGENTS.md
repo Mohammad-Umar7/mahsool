@@ -124,9 +124,12 @@ npm run evals                          # all ten; writes evals/results.json
 npm run evals -- --only stock-update   # one, for debugging; writes nothing
 ```
 
-**These have not been run yet.** They need a Claude API key and spend tokens.
-Until `evals/results.json` exists, the agent room says "not run yet" and this
-document makes no claim about pass rates.
+**First live run: 6 December 2026, `claude-sonnet-5-5`, 10 of 10 passed**, about
+131,000 tokens for the whole set. The result is in
+[`evals/results.json`](../evals/results.json) and the agent room shows it. It is
+one run of ten scripted scenarios: enough to say the loop, the tools and the
+rules hold together with the real model, not enough to say how well a real
+farmer's spoken Gulf Arabic is understood. That is what the pilot is for.
 
 ## Choices we made, and the alternatives
 
