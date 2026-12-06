@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { reactToEvent } from "@/lib/agents/react";
 import { getDb } from "@/lib/db/client";
 import { MAX_PARTY, requestVisit } from "@/lib/db/queries/visits";
 import { normaliseUaePhone } from "@/lib/domain/privacy";
@@ -6,6 +8,7 @@ import { fail, ok, readJson } from "@/lib/http/respond";
 import { visitRequestSchema } from "@/lib/http/schemas";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 120;
 
 /** Ask to visit a farm. The farmer confirms; nothing is booked automatically. */
 export async function POST(request: Request) {
@@ -28,5 +31,7 @@ export async function POST(request: Request) {
   if (!result.ok) {
     return fail(result.problem === "farm_not_found" ? 404 : 409, result.problem, { max: MAX_PARTY });
   }
+  // Once the visitor has their answer, Mandoob asks the farmer whether he will host them.
+  after(() => reactToEvent(result.eventId));
   return ok({ code: result.visit.code, eventId: result.eventId }, 201);
 }
