@@ -5,6 +5,7 @@ import { setOrderStatus } from "@/lib/db/queries/orders";
 import {
   approvals,
   follows,
+  orders,
   outbox,
   products,
   visits,
@@ -65,12 +66,57 @@ export async function requestApproval(
   return created!;
 }
 
+/**
+ * The questions still waiting for the farmer. A question whose subject has
+ * moved on without it (he accepted the order with a tap, the listing went live
+ * another way) is retired first, so he is never asked about something already settled.
+ */
 export async function listPendingApprovals(db: DbOrTx, farmId: string): Promise<Approval[]> {
-  return db
+  const pending = await db
     .select()
     .from(approvals)
     .where(and(eq(approvals.farmId, farmId), eq(approvals.status, "pending")))
     .orderBy(desc(approvals.createdAt));
+  const live: Approval[] = [];
+  for (const approval of pending) {
+    if (await stillApplies(db, approval.action as ApprovalAction)) {
+      live.push(approval);
+    } else {
+      await db
+        .update(approvals)
+        .set({ status: "expired", decidedBy: "system", decidedAt: new Date() })
+        .where(and(eq(approvals.id, approval.id), eq(approvals.status, "pending")));
+    }
+  }
+  return live;
+}
+
+async function stillApplies(db: DbOrTx, action: ApprovalAction): Promise<boolean> {
+  switch (action.type) {
+    case "publish_listing": {
+      const [product] = await db.select({ status: products.status }).from(products).where(eq(products.id, action.productId)).limit(1);
+      return product?.status === "draft";
+    }
+    case "price_change": {
+      const [product] = await db.select({ id: products.id }).from(products).where(eq(products.id, action.productId)).limit(1);
+      return Boolean(product);
+    }
+    case "confirm_order": {
+      const [order] = await db.select({ status: orders.status }).from(orders).where(eq(orders.id, action.orderId)).limit(1);
+      return order?.status === "requested";
+    }
+    case "cancel_order": {
+      const [order] = await db.select({ status: orders.status }).from(orders).where(eq(orders.id, action.orderId)).limit(1);
+      return Boolean(order) && order!.status !== "cancelled" && order!.status !== "delivered";
+    }
+    case "confirm_visit": {
+      const [visit] = await db.select({ status: visits.status }).from(visits).where(eq(visits.id, action.visitId)).limit(1);
+      return visit?.status === "requested";
+    }
+    case "broadcast":
+      // Its drafts are written right after the question is asked, so it is left alone here.
+      return true;
+  }
 }
 
 export type Decision =
