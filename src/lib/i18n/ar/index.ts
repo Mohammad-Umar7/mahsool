@@ -1,0 +1,8 @@
+import type { Dictionary } from "../en";
+import { common } from "./common";
+import { home } from "./home";
+
+export const ar: Dictionary = {
+  common,
+  home,
+};
