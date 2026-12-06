@@ -173,15 +173,23 @@ export function OrdersPanel({
   orders,
   visits,
   onMove,
+  contactsHidden,
 }: {
   orders: DeskOrder[];
   visits: DeskVisit[];
   onMove: (code: string, to: OrderStatus) => Promise<boolean>;
+  /** A demo desk is public, so it carries nobody's phone or address. */
+  contactsHidden?: boolean;
 }) {
   const { t } = useI18n();
   const copy = t.voice.orders;
   return (
     <div className="grid gap-4">
+      {contactsHidden ? (
+        <p role="note" className="rounded-2xl bg-dune-100/70 px-4 py-3 text-sm leading-relaxed text-dune-700">
+          {copy.contactsHidden}
+        </p>
+      ) : null}
       {orders.length === 0 ? (
         <p className="rounded-3xl border border-dashed border-line p-8 text-center leading-relaxed text-mute">{copy.empty}</p>
       ) : (

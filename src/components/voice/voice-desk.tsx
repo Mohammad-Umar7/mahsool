@@ -142,7 +142,7 @@ export function VoiceDesk({ token, initial }: { token: string; initial: DeskStat
 
   const panelBody =
     panel === "orders" ? (
-      <OrdersPanel orders={state.orders} visits={state.visits} onMove={desk.moveOrder} />
+      <OrdersPanel orders={state.orders} visits={state.visits} onMove={desk.moveOrder} contactsHidden={state.contactsHidden} />
     ) : panel === "outbox" ? (
       <OutboxPanel messages={state.outbox} emailConnected={state.agents.email} onSent={desk.markSent} />
     ) : (

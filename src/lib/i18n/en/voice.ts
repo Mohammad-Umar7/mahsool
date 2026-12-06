@@ -82,6 +82,7 @@ export const voice = {
     cash: "Cash on delivery",
     transfer: "Bank transfer",
     demoCustomer: "Demo customer",
+    contactsHidden: "This demo desk is open to everyone, so customers' phone numbers and addresses are not shown here. On a real farm's desk the farmer sees them.",
     waiting: "Waiting for your yes above",
     move: {
       confirmed: "Accept",

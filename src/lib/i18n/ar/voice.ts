@@ -84,6 +84,7 @@ export const voice: VoiceDictionary = {
     cash: "الدفع عند الاستلام",
     transfer: "تحويل بنكي",
     demoCustomer: "عميل تجريبي",
+    contactsHidden: "هذا المكتب التجريبي مفتوح للجميع، لذلك لا تظهر هنا أرقام العملاء ولا عناوينهم. في مكتب المزرعة الحقيقية يراها المزارع.",
     waiting: "ينتظر موافقتك في الأعلى",
     move: {
       confirmed: "اقبل",
