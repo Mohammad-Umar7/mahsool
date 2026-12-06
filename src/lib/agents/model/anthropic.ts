@@ -56,6 +56,26 @@ export function createAnthropicModel(id: string): Model {
   };
 }
 
+/** Node's codes for "I do not trust the certificate this server showed me". */
+const CERTIFICATE_CODES = new Set([
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "UNABLE_TO_GET_ISSUER_CERT",
+  "UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+  "SELF_SIGNED_CERT_IN_CHAIN",
+  "DEPTH_ZERO_SELF_SIGNED_CERT",
+]);
+
+/** The first error code found down the chain of causes. */
+function causeCode(error: unknown): string | null {
+  let current: unknown = error;
+  for (let depth = 0; depth < 5 && current instanceof Error; depth += 1) {
+    const code = (current as { code?: unknown }).code;
+    if (typeof code === "string") return code;
+    current = current.cause;
+  }
+  return null;
+}
+
 /** Turn an API failure into one honest sentence for the trace. */
 export function describeModelError(error: unknown): string {
   if (error instanceof Anthropic.AuthenticationError) return "The API key was rejected.";
@@ -63,7 +83,12 @@ export function describeModelError(error: unknown): string {
   if (error instanceof Anthropic.NotFoundError) return "The model name is not known to the API.";
   if (error instanceof Anthropic.RateLimitError) return "The model is rate limited right now.";
   if (error instanceof Anthropic.BadRequestError) return `The API refused the request: ${error.message}`;
-  if (error instanceof Anthropic.APIConnectionError) return "Could not reach the model.";
+  if (error instanceof Anthropic.APIConnectionError) {
+    // An antivirus or proxy that re-signs HTTPS: the network is fine, the trust is not.
+    return CERTIFICATE_CODES.has(causeCode(error) ?? "")
+      ? "The server does not trust the certificate it was shown for the model API. Something on this network re-signs HTTPS; start with `npm run dev:system-ca`."
+      : "Could not reach the model.";
+  }
   if (error instanceof Anthropic.APIError) return `The model API answered ${error.status ?? "an error"}.`;
   return error instanceof Error ? error.message : "Unknown error.";
 }
