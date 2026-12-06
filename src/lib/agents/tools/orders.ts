@@ -204,7 +204,13 @@ const writeOrderUpdate = defineTool({
     const demo = customer.isDemo || order.isDemo;
     await ctx.guard(
       demo
-        ? { outcome: "block", rule: "demo_never_messaged", reason: { en: "This is a demo customer.", ar: "هذا عميل تجريبي." } }
+        ? {
+            outcome: "block",
+            rule: "demo_never_messaged",
+            reason: customer.isDemo
+              ? { en: "This is a demo customer.", ar: "هذا عميل تجريبي." }
+              : { en: "This order was placed on a demo farm.", ar: "هذا الطلب على مزرعة تجريبية." },
+          }
         : { outcome: "allow", rule: "demo_never_messaged", reason: { en: "A real customer, about their own order.", ar: "عميل حقيقي، عن طلبه." } },
     );
     const id = newId("out");
@@ -221,10 +227,10 @@ const writeOrderUpdate = defineTool({
       subject: customer.locale === "ar" ? `طلبك ${order.code}` : `Your order ${order.code}`,
       body: customer.locale === "ar" ? input.messageAr.trim() : input.messageEn.trim(),
       status: demo ? "blocked" : "ready",
-      reason: demo ? "Demo customers are never messaged." : null,
+      reason: demo ? (customer.isDemo ? "Demo customers are never messaged." : "Nobody is messaged about an order on a demo farm.") : null,
     });
     if (demo) {
-      return { ok: false, data: { error: "This is a demo customer, so no message was written to them." } };
+      return { ok: false, data: { error: "This is a demo order, so no message was written to the customer." } };
     }
     const result = await deliver(ctx.db, [id]);
     const status = result.sent > 0 ? "sent" : result.failed > 0 ? "failed" : "ready_for_farmer_to_send";
