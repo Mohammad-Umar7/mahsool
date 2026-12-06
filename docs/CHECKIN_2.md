@@ -27,12 +27,12 @@ stall QR codes. It runs today with demo farms that are clearly marked as demo.
 - The farmer's voice desk with live steps and yes/no approvals.
 - Five agents with guardrails in code and a trace of every step; a public page that shows it.
 - A host page for the pilot: add a farm, farmer link, stall QR, real-order counts.
-- 56 automated tests. Ten eval scenarios written, not yet run against the live model.
+- 56 automated tests. Ten eval scenarios run against the live model (Claude Sonnet 5.5): 10 of 10 passed on 6 Dec.
 
 ## What is not done
 
 - No real farm is on it yet.
-- The agents have not been run with a live model key in this repository's history; until then they show as offline.
+- The agents have run live only on demo farms and scripted scenarios, never yet on a real farmer's voice note.
 - Not deployed to a public address yet.
 - No online payment, by choice: the customer pays the farm directly.
 
@@ -40,7 +40,7 @@ stall QR codes. It runs today with demo farms that are clearly marked as demo.
 
 | By | What |
 |---|---|
-| 7–8 Dec | Deploy with a persistent database. Run the evals with a live key and fix what fails. Start contacting farms |
+| 7–8 Dec | Deploy with a persistent database. Start contacting farms |
 | 9–10 Dec | First real farm on: farmer's link sent, first voice note, first listing approved. Submit Check-in 2 |
 | 11–14 Dec | Second farm. Real visitors order. Fix what the farmers trip over. Collect consented quotes and screen recordings |
 | 15 Dec | Milestone 3: working core tested with at least two real people, with the host page as evidence |
