@@ -22,6 +22,8 @@ export type Palms = {
   bunches: Bunch[];
   /** Take a bunch off its palm. Returns false when it is already gone. */
   pick(key: string): boolean;
+  /** The fine strands are unlit lines, so they are dimmed by hand as the light goes. */
+  setLight(colour: THREE.Color, level: number): void;
   update(dt: number): void;
   dispose(): void;
 };
@@ -117,6 +119,8 @@ export function createPalms(
   const fruiting = palms.filter((palm) => palm.variety !== null);
   const bunches: BunchInternal[] = [];
   const stalkParts: THREE.BufferGeometry[] = [];
+  const strandBase = new THREE.Color("#d59a3a");
+  let strandMaterial: THREE.LineBasicMaterial | null = null;
   const strandPoints: number[] = [];
 
   type DateInstance = { position: THREE.Vector3; quaternion: THREE.Quaternion; scale: number; colour: THREE.Color };
@@ -200,7 +204,7 @@ export function createPalms(
     const strandGeometry = new THREE.BufferGeometry();
     strandGeometry.setAttribute("position", new THREE.Float32BufferAttribute(strandPoints, 3));
     disposables.push(strandGeometry);
-    const strandMaterial = new THREE.LineBasicMaterial({ color: "#d59a3a", transparent: true, opacity: 0.85 });
+    strandMaterial = new THREE.LineBasicMaterial({ color: strandBase, transparent: true, opacity: 0.85 });
     const strands = new THREE.LineSegments(strandGeometry, strandMaterial);
     strands.userData.material = strandMaterial;
     group.add(strands);
@@ -233,6 +237,9 @@ export function createPalms(
       bunch.picked = true;
       animating.add(bunch);
       return true;
+    },
+    setLight(colour, level) {
+      strandMaterial?.color.copy(strandBase).multiply(colour).multiplyScalar(level);
     },
     update(dt) {
       for (const bunch of animating) {
