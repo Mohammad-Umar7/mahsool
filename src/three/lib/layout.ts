@@ -107,7 +107,7 @@ function isCleared(x: number, z: number): boolean {
   return CLEARINGS.some((clearing) => Math.hypot(x - clearing.at[0], z - clearing.at[1]) < clearing.r);
 }
 
-function pickFruiting(rng: Rng, x: number, z: number): boolean {
+function pickFruiting(rng: Rng, x: number): boolean {
   // The palms along the spine and beside the stations always carry fruit,
   // so there is something to pick wherever the visitor stops.
   if (Math.abs(x) <= 5) return true;
@@ -124,7 +124,7 @@ export function buildLayout(seed: number, varieties: string[]): FarmLayout {
       if (isCleared(colX, rowZ)) continue;
       const x = colX + range(rng, -0.7, 0.7);
       const z = rowZ + range(rng, -0.7, 0.7);
-      const fruiting = pickFruiting(rng, colX, rowZ);
+      const fruiting = pickFruiting(rng, colX);
       const variety = fruiting && varieties.length > 0 ? varieties[fruitIndex++ % varieties.length]! : null;
       palms.push({
         id: palms.length,
