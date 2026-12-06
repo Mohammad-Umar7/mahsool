@@ -74,8 +74,10 @@ We would rather say this here than have you find it.
 - **Speech to text is the browser's**, not ours. The desk says so. It works in
   browsers that have it, such as Chrome and Safari; typing always works.
 - **The 3D farm is a stylised scene**, not a survey of a real farm. The page says so.
-- **Evals have not been run yet.** The scenarios are in [`evals/run.ts`](evals/run.ts);
-  the agent room shows "not run yet" until someone runs them with a key.
+- **The evals have been run once.** On 6 December 2026 all ten scenarios in
+  [`evals/run.ts`](evals/run.ts) passed on `claude-sonnet-5-5`
+  ([`evals/results.json`](evals/results.json)). Ten scripted scenarios are a
+  start, not proof that a real farmer's voice note is understood.
 
 ## The agents
 
@@ -122,6 +124,12 @@ Postgres (PGlite) in `./.data` and seeds the demo farms on first start.
 | `npm run typecheck` / `npm run lint` | TypeScript strict, ESLint |
 | `npm run evals` | Ten scenarios against the real model, checked in the database. Needs a key and spends tokens |
 | `npm run db:seed` | Put the demo farms back as they were. Real farms are untouched |
+
+**If the agents say they could not reach the model** and the server log shows a
+certificate error, an antivirus or office proxy on the computer is re-signing
+HTTPS. Start with `npm run dev:system-ca` (and `npm run evals:system-ca`), which
+lets Node trust the same certificate store the browsers use. Needs Node 22.15
+or newer. A deployed server does not need it.
 
 Things to try:
 
