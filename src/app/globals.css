@@ -43,9 +43,9 @@
 
   --color-danger: #b3261e;
 
-  --font-display: var(--font-alexandria), "Segoe UI", system-ui, sans-serif;
-  --font-sans: var(--font-readex), "Segoe UI", system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", monospace;
+  --font-display: "Alexandria Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Readex Pro Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
 
   --radius-xl: 1.25rem;
   --radius-2xl: 1.75rem;

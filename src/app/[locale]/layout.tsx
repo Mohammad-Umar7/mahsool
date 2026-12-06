@@ -1,30 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria, IBM_Plex_Mono, Readex_Pro } from "next/font/google";
 import type { ReactNode } from "react";
 import { I18nProvider } from "@/components/i18n-provider";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getDictionary, localeMeta, locales, resolveLocale } from "@/lib/i18n";
+// Fonts are bundled with the app, so a build never depends on a font CDN.
+import "@fontsource-variable/alexandria";
+import "@fontsource-variable/readex-pro";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "../globals.css";
-
-const alexandria = Alexandria({
-  subsets: ["latin", "arabic"],
-  variable: "--font-alexandria",
-  display: "swap",
-});
-
-const readex = Readex_Pro({
-  subsets: ["latin", "arabic"],
-  variable: "--font-readex",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -63,11 +48,7 @@ export default async function LocaleLayout({
   const locale = resolveLocale((await params).locale);
   const t = getDictionary(locale);
   return (
-    <html
-      lang={locale}
-      dir={localeMeta[locale].dir}
-      className={`${alexandria.variable} ${readex.variable} ${plexMono.variable}`}
-    >
+    <html lang={locale} dir={localeMeta[locale].dir}>
       <body className="min-h-dvh">
         <I18nProvider locale={locale} dictionary={t}>
           <SiteHeader />
