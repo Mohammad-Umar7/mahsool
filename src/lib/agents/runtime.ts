@@ -174,6 +174,8 @@ export async function runAgent(options: RunOptions): Promise<RunResult> {
       turn = await model.complete({ system: agent.system, messages, tools, effort: agent.effort, maxTokens: 16000 });
     } catch (error) {
       const reason = describeModelError(error);
+      // The trace gets one plain sentence; the server log keeps the cause for whoever runs the server.
+      console.error(`[mahsool] model call failed (${agent.key}): ${reason}`, error);
       await trace.add({ kind: "error", name: "model", ok: false, text: reason });
       return end("failed", SORRY.failed[locale], reason);
     }
