@@ -63,8 +63,20 @@ export function createLife(seed: number, options: { motes: number }): Life {
   const motePosition = new THREE.Float32BufferAttribute(new Float32Array(count * 3), 3);
   motePosition.setUsage(THREE.DynamicDrawUsage);
   moteGeometry.setAttribute("position", motePosition);
+  // A soft round speck, so a mote near the eye is a glow and not a square.
+  const speck = document.createElement("canvas");
+  speck.width = speck.height = 32;
+  const speckContext = speck.getContext("2d")!;
+  const glow = speckContext.createRadialGradient(16, 16, 0, 16, 16, 16);
+  glow.addColorStop(0, "rgba(255,255,255,1)");
+  glow.addColorStop(0.4, "rgba(255,255,255,0.5)");
+  glow.addColorStop(1, "rgba(255,255,255,0)");
+  speckContext.fillStyle = glow;
+  speckContext.fillRect(0, 0, 32, 32);
+  const speckTexture = new THREE.CanvasTexture(speck);
   const moteMaterial = new THREE.PointsMaterial({
-    size: 0.03,
+    map: speckTexture,
+    size: 0.045,
     sizeAttenuation: true,
     transparent: true,
     opacity: 0.5,
@@ -109,12 +121,11 @@ export function createLife(seed: number, options: { motes: number }): Life {
         const driftX = sx * BOX.x + time * (0.12 + sy * 0.1);
         const driftY = sy * BOX.y + Math.sin(time * 0.3 + sx * 20) * 0.25;
         const driftZ = sz * BOX.z + time * 0.05;
-        motePosition.setXYZ(
-          index,
-          cam.x + wrap(driftX - cam.x, BOX.x) - BOX.x / 2,
-          Math.max(0.1, cam.y - 1.6 + wrap(driftY, BOX.y)),
-          cam.z + wrap(driftZ - cam.z, BOX.z) - BOX.z / 2,
-        );
+        let dx = wrap(driftX - cam.x, BOX.x) - BOX.x / 2;
+        const dz = wrap(driftZ - cam.z, BOX.z) - BOX.z / 2;
+        // Nothing drifts right in front of the eye.
+        if (Math.abs(dx) < 1.4 && Math.abs(dz) < 1.4) dx += dx < 0 ? -1.6 : 1.6;
+        motePosition.setXYZ(index, cam.x + dx, Math.max(0.1, cam.y - 1.6 + wrap(driftY, BOX.y)), cam.z + dz);
       }
       motePosition.needsUpdate = true;
     },
@@ -123,6 +134,7 @@ export function createLife(seed: number, options: { motes: number }): Life {
       birdMaterial.dispose();
       moteGeometry.dispose();
       moteMaterial.dispose();
+      speckTexture.dispose();
     },
   };
 }
