@@ -4,7 +4,7 @@ import { mulberry32, range, type Rng } from "./random";
 /**
  * A date palm, built from its parts:
  *  - a trunk that flares at the ground and swells under the crown,
- *  - a crown of about forty fronds, upright in the middle and hanging at the
+ *  - a crown of about sixty fronds, upright in the middle and hanging at the
  *    rim, each one a folded strip textured with leaflets,
  *  - bunches of dates on long stalks under the crown.
  */
@@ -124,19 +124,20 @@ function addFrond(buffers: Buffers, options: FrondOptions): void {
   }
 }
 
-const GREEN_A = new THREE.Color("#7f9a58");
-const GREEN_B = new THREE.Color("#5f7f46");
-const FRESH = new THREE.Color("#9db56a");
-const DRY = new THREE.Color("#b39763");
+const GREEN_A = new THREE.Color("#8fb060");
+const GREEN_B = new THREE.Color("#5d8c4e");
+const FRESH = new THREE.Color("#b2cc72");
+const DRY = new THREE.Color("#bfa26a");
 
 type Ring = { count: number; elev: [number, number]; droop: [number, number]; len: [number, number]; tone: "fresh" | "green" | "dry" };
 
 const RINGS: Ring[] = [
-  { count: 5, elev: [1.2, 1.45], droop: [0.25, 0.5], len: [2.1, 2.8], tone: "fresh" },
-  { count: 9, elev: [0.85, 1.1], droop: [0.7, 1.0], len: [3.1, 3.8], tone: "green" },
-  { count: 11, elev: [0.45, 0.75], droop: [1.0, 1.3], len: [3.6, 4.2], tone: "green" },
-  { count: 9, elev: [0.08, 0.35], droop: [1.1, 1.45], len: [3.6, 4.3], tone: "green" },
-  { count: 5, elev: [-0.55, -0.15], droop: [0.8, 1.1], len: [3.0, 3.6], tone: "dry" },
+  { count: 7, elev: [1.15, 1.45], droop: [0.25, 0.55], len: [2.3, 3.1], tone: "fresh" },
+  { count: 12, elev: [0.85, 1.12], droop: [0.7, 1.0], len: [3.3, 4.1], tone: "green" },
+  { count: 15, elev: [0.5, 0.82], droop: [0.95, 1.3], len: [3.9, 4.7], tone: "green" },
+  { count: 14, elev: [0.15, 0.48], droop: [1.05, 1.4], len: [4.0, 4.8], tone: "green" },
+  { count: 10, elev: [-0.2, 0.14], droop: [1.0, 1.35], len: [3.8, 4.5], tone: "green" },
+  { count: 6, elev: [-0.7, -0.3], droop: [0.7, 1.0], len: [3.0, 3.7], tone: "dry" },
 ];
 
 /** One crown. Three variants are enough to stop the eye spotting repeats. */
@@ -156,7 +157,7 @@ export function buildCrownGeometry(variantSeed: number): THREE.BufferGeometry {
             : GREEN_A.clone().lerp(GREEN_B, rng()).multiplyScalar(range(rng, 0.88, 1.1));
       addFrond(buffers, {
         length: range(rng, ring.len[0], ring.len[1]),
-        halfWidth: range(rng, 0.5, 0.68),
+        halfWidth: range(rng, 0.62, 0.84),
         elevation: range(rng, ring.elev[0], ring.elev[1]),
         droop: range(rng, ring.droop[0], ring.droop[1]),
         azimuth: index * golden + range(rng, -0.25, 0.25),

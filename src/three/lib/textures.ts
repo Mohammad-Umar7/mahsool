@@ -93,7 +93,7 @@ export function frondTexture(): THREE.CanvasTexture {
   const cx = width / 2;
   context.clearRect(0, 0, width, height);
 
-  const leaflets = 58;
+  const leaflets = 76;
   for (let index = 0; index < leaflets; index += 1) {
     const t = index / (leaflets - 1); // 0 at the trunk, 1 at the tip
     const y = height - 8 - t * (height - 16);
@@ -103,7 +103,7 @@ export function frondTexture(): THREE.CanvasTexture {
     const reach = cx * Math.max(0.1, profile);
     for (const side of [-1, 1] as const) {
       const sweep = reach * range(rng, 0.55, 0.95) * (0.6 + t * 0.9);
-      const thickness = isSpine ? 2 : range(rng, 5, 8.5) * (1 - t * 0.45);
+      const thickness = isSpine ? 2.5 : range(rng, 7.5, 12) * (1 - t * 0.4);
       const shade = Math.round(range(rng, 150, 240));
       const jitter = range(rng, -6, 6);
       context.fillStyle = `rgb(${shade},${shade},${shade})`;

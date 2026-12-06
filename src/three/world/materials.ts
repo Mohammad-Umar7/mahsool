@@ -50,10 +50,10 @@ export function createMaterials() {
 
   const crown = new THREE.MeshStandardMaterial({
     map: frond,
-    alphaTest: 0.42,
+    alphaTest: 0.3,
     side: THREE.DoubleSide,
     vertexColors: true,
-    roughness: 0.72,
+    roughness: 0.68,
   });
   // Fronds move: a slow sway that grows toward the tips.
   crown.onBeforeCompile = (shader) => {
@@ -80,7 +80,7 @@ export function createMaterials() {
   const crownDepth = new THREE.MeshDepthMaterial({
     depthPacking: THREE.RGBADepthPacking,
     map: frond,
-    alphaTest: 0.42,
+    alphaTest: 0.3,
     side: THREE.DoubleSide,
   });
 
