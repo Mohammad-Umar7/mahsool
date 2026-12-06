@@ -1,28 +1,174 @@
 # Mahsool · محصول
 
-**An AI agent that runs the shop for family date farms in Liwa, Al Dhafra.**
+**An AI agent that runs the shop for a family date farm in Liwa, Al Dhafra.**
+The farmer sends a voice note. The agent does the rest, and asks before anything goes live.
 
-Built for Tatweer Hackathon, Edition 2, Track 2 (Community) by Team Last Commit.
-
-> Work in progress. This README grows with the build.
+Tatweer Hackathon, Edition 2 · Track 2 (Community) · Team Last Commit
 
 ## The problem
 
 Family date farms in Liwa sell face to face, at festival stalls and at the farm
-gate. Visitors buy once and drive home. After that the farm cannot reach them
-and they cannot buy again, so the sale ends when the festival ends.
+gate. A visitor buys once and drives home. After that the farm cannot reach
+them and they cannot buy again, so the sale ends when the festival ends.
+
+Online shops exist, but they ask the farmer to become a shopkeeper: photos,
+forms, prices, stock counts, order screens. Most family farms will not do that,
+and should not have to.
 
 ## The idea
 
-The farmer never opens an app. They send one voice note. An agent turns it into
-a shop, keeps it up to date, and brings visitors back when the next harvest is
-ready.
+The farmer never opens an app. He talks, in Gulf Arabic, the way he already
+does. A small team of agents turns that into a shop, keeps it true, tells him
+about each order, and brings past visitors back when the next harvest is
+packed. Anything that matters waits for his yes.
+
+```mermaid
+flowchart LR
+  F["Farmer<br/>voice note"] --> M["Majlis<br/>orchestrator"]
+  V["Visitor<br/>scans stall QR"] --> S["Farm page<br/>3D walk, shop, visit"]
+  S -->|order, visit, follow| E[("Events")]
+  E --> M
+  M --> T["Tajir<br/>listings"]
+  M --> O["Mandoob<br/>orders and visits"]
+  M --> H["Mawsim<br/>harvest news"]
+  S <--> C["Mudheef<br/>concierge, read-only"]
+  T & O & H --> G{"Guardrails<br/>plain code"}
+  G -->|needs a yes| A["Approval<br/>the farmer taps or says yes"]
+  G -->|allowed| D[("Database")]
+  A --> D
+  D --> S
+```
+
+## What works today
+
+| | Where |
+|---|---|
+| A farm page with the family's story, today's shelf and prices in dirhams, in Arabic and English | `/en/farm/bayt-al-dabbas` |
+| A 3D date farm you can walk through: grove, majlis, falaj, drying mats, stall. Pick a bunch, sit in the majlis, change the time of day | "Walk the farm" on a farm page |
+| A stall QR code that opens the farm and remembers that the order came from the stall | `/api/qr/<code>` → `/ar/s/<code>` |
+| Cart, checkout (cash on delivery or bank transfer, no card data), an order page the customer can follow | `/en/cart`, `/en/order/<code>` |
+| Visit requests, one group per slot | on the farm page |
+| "Tell me when the next harvest is ready", with consent text stored and a one-tap unsubscribe | on the farm page |
+| The farmer's desk: one big microphone, the agents' steps shown live, yes/no cards, orders, messages to send | `/ar/voice/<private token>` |
+| Five agents with their own tools, a trace of every step, and guardrails in code | `src/lib/agents` |
+| A concierge on each farm page that answers visitors and suggests a basket or a visit | "Ask the host" |
+| A public agent room that shows what the agents did | `/en/ops` |
+| A host page for the team running the pilot: add a real farm, copy the farmer's link, print the stall QR, see real orders | `/en/host` |
+
+## What is not there yet
+
+We would rather say this here than have you find it.
+
+- **No real farm is on it yet.** The three farms are demo farms. They are flagged
+  as demo in the database and on screen, their customers are never messaged,
+  and their orders are not counted as real anywhere. Bringing real Liwa farms on
+  is the work of the coming week (see [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md)).
+- **No online payment.** Orders are cash on delivery or bank transfer, settled
+  between the customer and the farm. No payment is simulated.
+- **The agents need a Claude API key.** Without one the shop still works and
+  every agent surface says "offline". Nothing pretends to think.
+- **Messages are not sent by a bot.** An approved harvest message becomes a
+  ready-written WhatsApp link that the farmer sends from his own phone, or an
+  email if a mail provider is configured. A message is marked sent only when
+  that really happened.
+- **Speech to text is the browser's**, not ours. The desk says so. It works in
+  Chrome and Safari; typing always works.
+- **The 3D farm is a stylised scene**, not a survey of a real farm. The page says so.
+- **Evals have not been run yet.** The scenarios are in [`evals/run.ts`](evals/run.ts);
+  the agent room shows "not run yet" until someone runs them with a key.
+
+## The agents
+
+| Agent | Works for | Job | Can change |
+|---|---|---|---|
+| **Majlis** | farmer | Hears every voice note and event, hands each job to the right agent, answers the farmer out loud | Only by handing over or recording the farmer's yes |
+| **Tajir** | farmer | Listings: names in two languages, price, stock | Drafts freely; publishing and big price moves wait for a yes |
+| **Mandoob** | farmer | Orders and visit requests | Asks the farmer to accept; moves an order only on his word |
+| **Mawsim** | farmer | Harvest news and the message that brings visitors back | Drafts for consenting followers only; the farmer approves every send |
+| **Mudheef** | visitor | Answers visitors, suggests a basket or a visit | Nothing. Every tool it holds is read-only |
+
+Rules the agents cannot talk their way around (all in
+[`src/lib/agents/guardrails.ts`](src/lib/agents/guardrails.ts) and enforced on
+every tool call):
+
+1. Nothing goes on sale without the farmer's yes.
+2. A live price can move up to 25% on his word; more is asked again.
+3. Harvest messages go only to followers who ticked the box, at most once every 7 days.
+4. The farmer approves every message to many people.
+5. A visitor's agent can read the shop, never change it.
+6. The model never sees a phone number, an email or an address.
+7. Demo customers are never messaged.
+8. "Sent" means a provider accepted it, or the farmer sent it himself.
+
+More in [docs/AGENTS.md](docs/AGENTS.md).
 
 ## Run it
 
+Needs Node 22 or newer.
+
 ```bash
 npm install
+cp .env.example .env.local   # optional: add ANTHROPIC_API_KEY to bring the agents online
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. With no `DATABASE_URL` the app keeps a local
+Postgres (PGlite) in `./.data` and seeds the demo farms on first start.
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | The app, on port 3000 |
+| `npm test` | 54 tests: the shop, the guardrails, the agent loop and the agents working together |
+| `npm run typecheck` / `npm run lint` | TypeScript strict, ESLint |
+| `npm run evals` | Ten scenarios against the real model, checked in the database. Needs a key and spends tokens |
+| `npm run db:seed` | Put the demo farms back as they were. Real farms are untouched |
+
+Things to try:
+
+- **As a visitor:** open a farm, walk it, add dates to the cart, place an order, ask the host a question.
+- **As the farmer of a demo farm:** open `/ar/voice/demo-voice-bayt-al-dabbas`
+  (this demo link is public on purpose) and say or type
+  `عندي أربعين كرتون خلاص، الكرتون بستين درهم`.
+- **As the pilot team:** set `HOST_PASSCODE`, open `/en/host`, add a farm, and
+  send the farmer his private link.
+
+## How it is built
+
+Next.js 15 (App Router) · React 19 · TypeScript strict · Tailwind 4 · Motion ·
+three.js (no wrapper) · Drizzle ORM on Postgres (PGlite locally) · Zod ·
+Claude API through `@anthropic-ai/sdk` · Vitest.
+
+The agent loop is ours: a small runtime in
+[`src/lib/agents/runtime.ts`](src/lib/agents/runtime.ts) that calls the Claude
+Messages API, validates every tool input, runs the guardrails, and writes each
+step down. The model sits behind a three-field interface, which is what lets
+the same orchestration run under test with no network.
+
+More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Documents
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the pieces fit
+- [docs/AGENTS.md](docs/AGENTS.md): the agents, their tools, the guardrails, the evals
+- [docs/EXISTING_SOLUTIONS.md](docs/EXISTING_SOLUTIONS.md): what already exists, and what is new here
+- [docs/AI_TOOLS.md](docs/AI_TOOLS.md): which AI tools were used, and for what
+- [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md): bringing a real farm on and testing with real people
+- [docs/CHECKIN_2.md](docs/CHECKIN_2.md): plan and first piece of work
+
+## AI use
+
+Stated plainly, as the hackathon rules ask:
+
+- **In the product:** the agents run on Anthropic's Claude through the Claude API.
+- **In the build:** most of the code in this repository was written with
+  Claude Code, Anthropic's coding agent, working under the team's direction.
+  The commits are made under a team member's git identity.
+- **Not AI:** the demo farms' text and numbers were written for the demo and are
+  flagged as demo. No screenshot, review, order or farmer on this site is
+  presented as real unless it is.
+
+Details in [docs/AI_TOOLS.md](docs/AI_TOOLS.md).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
