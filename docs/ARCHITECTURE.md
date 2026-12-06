@@ -95,7 +95,7 @@ way) is retired automatically.
 
 **The model call** uses adaptive thinking with a summarised display, an effort
 level per agent, a cached system block, and server-side refusal fallback on the
-models that support it. The default model is `claude-opus-5-5`; `MAHSOOL_MODEL`
+models that support it. The default model is `claude-sonnet-5-5`; `MAHSOOL_MODEL`
 changes it. The model sits behind a one-method interface
 (`complete(request)`), so tests swap in a scripted model and exercise the same
 loop, tools and guardrails with no network.

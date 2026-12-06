@@ -6,7 +6,7 @@ The rules ask teams to list their AI tools. Here is all of it.
 
 | Tool | Used for |
 |---|---|
-| **Claude** (Anthropic), through the Claude API, default model `claude-opus-5-5` | The five agents: understanding the farmer's voice note, drafting listings in Arabic and English, deciding which agent handles what, drafting order and harvest messages, answering visitors |
+| **Claude** (Anthropic), through the Claude API, default model `claude-sonnet-5-5` | The five agents: understanding the farmer's voice note, drafting listings in Arabic and English, deciding which agent handles what, drafting order and harvest messages, answering visitors |
 | **The browser's Web Speech API** | Turning the farmer's speech into text, and reading the agent's reply aloud. This is the browser's own feature, not ours, and the farmer's desk says so. Depending on the browser, recognition may run on the browser maker's servers |
 
 What the AI in the product does **not** decide: whether something goes on sale,
