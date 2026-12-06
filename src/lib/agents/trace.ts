@@ -3,7 +3,7 @@ import type { Db, DbOrTx } from "@/lib/db/client";
 import { agentRuns, agentSteps, farms, type AgentKey, type AgentRun, type AgentStep } from "@/lib/db/schema";
 import { redactData, redactText } from "@/lib/domain/privacy";
 import { newId } from "@/lib/utils/ids";
-import type { Bilingual, LiveStep, RunStatus, TraceStep } from "./types";
+import type { Bilingual, GuardVerdict, LiveStep, RunStatus, TraceStep } from "./types";
 
 /**
  * Every run is written down as it happens: what came in, what the agent
@@ -71,6 +71,7 @@ export class Trace {
       name: step.name ?? null,
       ok: step.ok ?? true,
       note: noteOf(data),
+      outcome: outcomeOf(data),
     });
   }
 }
@@ -109,6 +110,11 @@ function noteOf(data: Record<string, unknown> | null | undefined): Bilingual | n
   return note && typeof note.en === "string" && typeof note.ar === "string" ? { en: note.en, ar: note.ar } : null;
 }
 
+function outcomeOf(data: Record<string, unknown> | null | undefined): GuardVerdict["outcome"] | null {
+  const outcome = data?.outcome;
+  return outcome === "allow" || outcome === "needs_approval" || outcome === "block" ? outcome : null;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Reading traces back                                                         */
 /* -------------------------------------------------------------------------- */
@@ -120,6 +126,8 @@ export type PublicStep = {
   ok: boolean;
   ms: number | null;
   note: Bilingual | null;
+  /** For a guardrail step: what the rule decided. */
+  outcome: GuardVerdict["outcome"] | null;
   /** Free text. Present only for demo farms, or for a signed-in host. */
   text: string | null;
 };
@@ -189,6 +197,7 @@ export async function listRuns(
           ok: step.ok,
           ms: step.ms,
           note: noteOf(step.data),
+          outcome: outcomeOf(step.data),
           text: showText ? step.text : null,
         })),
     };

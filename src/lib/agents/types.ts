@@ -171,6 +171,8 @@ export type LiveStep = {
   name: string | null;
   ok: boolean;
   note: Bilingual | null;
+  /** For a guardrail step: what the rule decided. */
+  outcome: GuardVerdict["outcome"] | null;
 };
 
 export type RunStatus = "completed" | "waiting_approval" | "failed" | "stopped";
