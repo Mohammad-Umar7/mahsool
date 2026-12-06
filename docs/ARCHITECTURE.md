@@ -126,8 +126,8 @@ farm at a time.
 
 ## The 3D farm
 
-Plain three.js, loaded only in the browser and only when the canvas is near the
-screen; it stops drawing when scrolled away or when the tab is hidden. Every
+Plain three.js, loaded only in the browser after the page is usable; it stops
+drawing when scrolled away or when the tab is hidden. Every
 farm has a seed, and the seed decides its layout, so a farm always looks like
 itself. Terrain, palm trunks and fronds, the areesh majlis, the water tank and
 channels, drying mats and the stall are built in code; textures are drawn on
