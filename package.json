@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
+    "dev:system-ca": "node scripts/with-system-ca.mjs next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -14,7 +15,8 @@
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate && tsx scripts/embed-migrations.ts",
     "db:seed": "tsx scripts/seed.ts",
-    "evals": "tsx evals/run.ts"
+    "evals": "tsx evals/run.ts",
+    "evals:system-ca": "node scripts/with-system-ca.mjs tsx evals/run.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
