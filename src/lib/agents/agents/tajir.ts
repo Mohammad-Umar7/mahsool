@@ -1,6 +1,7 @@
 import { farmState, remember } from "../tools/common";
 import { shopTools } from "../tools/shop";
 import type { AgentSpec } from "../types";
+import { ROSTER } from "../roster";
 
 /** Shared by the three specialists: who reads their reply, and how to end a run. */
 export const REPORTING = `Who reads your reply
@@ -14,12 +15,7 @@ A tool result that says "waiting_for_farmer" means the system has asked him and 
  * price, and how much of it is packed.
  */
 export const tajir: AgentSpec = {
-  key: "tajir",
-  name: { en: "Tajir", ar: "التاجر" },
-  role: {
-    en: "Turns what the farmer says into listings: names, prices, stock, in Arabic and English.",
-    ar: "يحوّل كلام المزارع إلى معروضات: الأسماء والأسعار والكميات، بالعربية والإنجليزية.",
-  },
+  ...ROSTER.tajir,
   effort: "medium",
   maxSteps: 8,
   tools: [...shopTools, remember, farmState],

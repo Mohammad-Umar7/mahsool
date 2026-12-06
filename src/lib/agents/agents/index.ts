@@ -9,6 +9,5 @@ import { tajir } from "./tajir";
 /** The whole team, in the order it is shown in the agent room. */
 export const AGENTS: Record<AgentKey, AgentSpec> = { majlis, tajir, mandoob, mawsim, mudheef };
 
-export const AGENT_ORDER: AgentKey[] = ["majlis", "tajir", "mandoob", "mawsim", "mudheef"];
-
+export { AGENT_ORDER } from "../roster";
 export { majlis, mandoob, mawsim, mudheef, tajir };

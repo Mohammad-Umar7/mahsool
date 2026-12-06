@@ -1,17 +1,13 @@
 import { conciergeTools } from "../tools/concierge";
 import type { AgentSpec } from "../types";
+import { ROSTER } from "../roster";
 
 /**
  * Mudheef, "the host", is the only agent a visitor talks to. It can read the
  * shop and suggest; it has no tool that changes anything.
  */
 export const mudheef: AgentSpec = {
-  key: "mudheef",
-  name: { en: "Mudheef", ar: "المضيّف" },
-  role: {
-    en: "Welcomes visitors on the farm page, answers in Arabic or English, and suggests a basket or a visit.",
-    ar: "يرحّب بالزوار في صفحة المزرعة، ويجيب بالعربية أو الإنجليزية، ويقترح سلة أو زيارة.",
-  },
+  ...ROSTER.mudheef,
   effort: "low",
   maxSteps: 6,
   tools: conciergeTools,

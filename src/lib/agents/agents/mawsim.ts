@@ -2,18 +2,14 @@ import { farmState } from "../tools/common";
 import { seasonTools } from "../tools/season";
 import type { AgentSpec } from "../types";
 import { REPORTING } from "./tajir";
+import { ROSTER } from "../roster";
 
 /**
  * Mawsim, "the season", is why a visitor who bought once in Liwa hears from
  * the farm again when the next harvest is packed.
  */
 export const mawsim: AgentSpec = {
-  key: "mawsim",
-  name: { en: "Mawsim", ar: "الموسم" },
-  role: {
-    en: "Keeps harvest news on the farm page and drafts the one message that brings past visitors back.",
-    ar: "ينشر أخبار المحصول في صفحة المزرعة، ويجهّز الرسالة التي تعيد الزوار السابقين.",
-  },
+  ...ROSTER.mawsim,
   effort: "medium",
   maxSteps: 6,
   tools: [...seasonTools, farmState],

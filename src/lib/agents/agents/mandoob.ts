@@ -2,18 +2,14 @@ import { farmState } from "../tools/common";
 import { orderTools } from "../tools/orders";
 import type { AgentSpec } from "../types";
 import { REPORTING } from "./tajir";
+import { ROSTER } from "../roster";
 
 /**
  * Mandoob, "the representative", looks after orders and visit requests from
  * the moment they arrive until the boxes are in the customer's hands.
  */
 export const mandoob: AgentSpec = {
-  key: "mandoob",
-  name: { en: "Mandoob", ar: "المندوب" },
-  role: {
-    en: "Watches every order and visit request, asks the farmer to accept it, and keeps the customer's order page true.",
-    ar: "يتابع كل طلب وكل زيارة، ويسأل المزارع عن قبولها، ويُبقي صفحة طلب العميل صحيحة.",
-  },
+  ...ROSTER.mandoob,
   effort: "medium",
   maxSteps: 8,
   tools: [...orderTools, farmState],

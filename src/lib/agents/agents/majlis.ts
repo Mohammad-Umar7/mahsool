@@ -1,17 +1,13 @@
 import { answerApproval, farmState, handoff, remember } from "../tools/common";
 import type { AgentSpec } from "../types";
+import { ROSTER } from "../roster";
 
 /**
  * Majlis is the one the farmer talks to. It listens, decides whose job each
  * part of the message is, and speaks the answer back in a sentence or two.
  */
 export const majlis: AgentSpec = {
-  key: "majlis",
-  name: { en: "Majlis", ar: "المجلس" },
-  role: {
-    en: "Listens to the farmer's voice notes, routes each job to the right agent, and answers him out loud.",
-    ar: "يسمع رسائل المزارع الصوتية، ويوزّع كل مهمة على الوكيل المناسب، ويردّ عليه بصوت مسموع.",
-  },
+  ...ROSTER.majlis,
   effort: "medium",
   maxSteps: 8,
   tools: [handoff, answerApproval, remember, farmState],
