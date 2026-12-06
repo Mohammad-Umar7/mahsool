@@ -375,8 +375,8 @@ export function buildChannels(materials: WorldMaterials, layout: FarmLayout): TH
   };
 
   const [bx, bz] = layout.spots.basin;
-  // Feeder from the basin to the lane at x = 9, then along it.
-  runX(bz + 2.2, 9, bx - 1.9);
+  // Feeder from the basin's west wall to the line at x = 9, then along it.
+  runX(bz - 1.0, 9.2, bx - 2.0);
   runZ(9, -21.5, 2.5);
 
   const rows: Array<{ z: number; from: number; to: number }> = [
@@ -397,10 +397,14 @@ export function buildChannels(materials: WorldMaterials, layout: FarmLayout): TH
     group.add(plank);
   }
 
-  // A short spur from the channel into each palm's basin.
+  // A short spur from the channel into the basin of each palm beside it.
   for (const palm of layout.palms) {
-    const row = rows.find((candidate) => Math.abs(candidate.z + 1.5 - Math.round(palm.z / 8) * 8 + 4 - 4) < 3 && palm.x > candidate.from && palm.x < candidate.to && Math.abs(palm.z - 1.5 - candidate.z) < 1.2);
-    if (row) waters.push(ground(materials.water, 0.22, Math.abs(palm.z - row.z) - 0.2, palm.x, 0.105, (palm.z + row.z) / 2));
+    const row = rows.find(
+      (candidate) => Math.abs(palm.z - 1.5 - candidate.z) < 1.2 && palm.x > candidate.from && palm.x < candidate.to,
+    );
+    if (!row) continue;
+    const length = Math.abs(palm.z - row.z) - 0.2;
+    if (length > 0.2) waters.push(ground(materials.water, 0.22, length, palm.x, 0.105, (palm.z + row.z) / 2));
   }
 
   const curbMesh = mergeMeshes(curbs, materials.concrete);
@@ -750,17 +754,20 @@ export function buildLadder(materials: WorldMaterials, layout: FarmLayout): THRE
   const target = layout.palms.reduce((best, palm) =>
     Math.hypot(palm.x - 5, palm.z + 4) < Math.hypot(best.x - 5, best.z + 4) ? palm : best,
   );
-  const length = 4.9;
+  const lean = 0.36;
+  const length = Math.min(4.9, (target.height - 0.35) / Math.cos(lean));
   const ladder = new THREE.Group();
   for (const x of [-0.22, 0.22]) ladder.add(box(materials.wood, 0.05, length, 0.07, x, length / 2, 0));
-  for (let rung = 0; rung < 11; rung += 1) ladder.add(box(materials.darkWood, 0.48, 0.035, 0.05, 0, 0.35 + rung * 0.42, 0));
+  const rungs = Math.floor((length - 0.5) / 0.42);
+  for (let rung = 0; rung < rungs; rung += 1) ladder.add(box(materials.darkWood, 0.48, 0.035, 0.05, 0, 0.35 + rung * 0.42, 0));
   // Foot of the ladder toward the path, top resting on the trunk.
-  const footX = target.x - 1.45;
-  const footZ = target.z + 0.9;
+  const reach = length * Math.sin(lean) + 0.22;
+  const footX = target.x - reach * 0.85;
+  const footZ = target.z + reach * 0.53;
   ladder.position.set(footX, 0, footZ);
   ladder.rotation.order = "YXZ";
   ladder.rotation.y = Math.atan2(target.x - footX, target.z - footZ);
-  ladder.rotation.x = 0.36;
+  ladder.rotation.x = lean;
   group.add(ladder);
 
   const basket = lathe(materials.woven, [
