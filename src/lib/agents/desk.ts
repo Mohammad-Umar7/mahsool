@@ -5,6 +5,7 @@ import { listAllProducts } from "@/lib/db/queries/farms";
 import { listOrdersForFarm, NEXT_STATUSES } from "@/lib/db/queries/orders";
 import { listVisitsForFarm } from "@/lib/db/queries/visits";
 import { customers, farmerMessages, type AgentKey, type Farm, type OrderStatus } from "@/lib/db/schema";
+import { maskName, redactText } from "@/lib/domain/privacy";
 import { listPendingApprovals } from "./approvals";
 import { agentsOnline, modelId } from "./model";
 import { listOutbox, providerStatus, whatsappLink } from "./outbox";
@@ -14,6 +15,9 @@ import { listOutbox, providerStatus, whatsappLink } from "./outbox";
  * real phone numbers and addresses, because the farmer needs them to deliver.
  * It is reachable only through the farm's private voice link, and none of it
  * is ever given to a model.
+ *
+ * A demo farm is the exception: its desk link is public so anyone can try it,
+ * so nobody's phone, address or full name is ever put on it.
  */
 export type DeskMessage = {
   id: string;
@@ -85,6 +89,8 @@ export type DeskListing = {
 
 export type DeskState = {
   farm: { id: string; slug: string; nameEn: string; nameAr: string; farmerName: string; isDemo: boolean };
+  /** True on a demo farm: customers' contact details are left off this desk. */
+  contactsHidden: boolean;
   agents: { online: boolean; model: string; email: boolean };
   messages: DeskMessage[];
   approvals: DeskApproval[];
@@ -125,6 +131,10 @@ export async function loadDesk(db: Db, farm: Farm): Promise<DeskState> {
     if (customer) visitCustomers.set(visit.customerId, { name: customer.name, phone: customer.phone });
   }
 
+  // On a demo farm the desk is public: show who ordered only as "Salem E.", and no way to reach them.
+  const hidden = farm.isDemo;
+  const shownName = (name: string) => (hidden ? maskName(name) : name);
+
   const open = orders.filter((detail) => OPEN.includes(detail.order.status));
   const closed = orders.filter((detail) => !OPEN.includes(detail.order.status)).slice(0, 3);
 
@@ -137,6 +147,7 @@ export async function loadDesk(db: Db, farm: Farm): Promise<DeskState> {
       farmerName: farm.farmerName,
       isDemo: farm.isDemo,
     },
+    contactsHidden: hidden,
     agents: { online: agentsOnline(), model: modelId(), email: providerStatus().email },
     messages: messageRows.reverse().map((row) => ({
       id: row.id,
@@ -163,15 +174,15 @@ export async function loadDesk(db: Db, farm: Farm): Promise<DeskState> {
       totalFils: order.totalFils,
       items: items.map((item) => ({ nameEn: item.nameEn, nameAr: item.nameAr, qty: item.qty })),
       customer: {
-        name: customer.name,
-        phone: customer.phone,
+        name: shownName(customer.name),
+        phone: hidden ? null : customer.phone,
         // A demo customer has no real phone behind the number.
-        whatsapp: customer.phone && !customer.isDemo ? whatsappLink(customer.phone, "") : null,
+        whatsapp: customer.phone && !customer.isDemo && !hidden ? whatsappLink(customer.phone, "") : null,
         isDemo: customer.isDemo,
       },
       emirate: order.emirate,
-      address: order.address,
-      notes: order.notes,
+      address: hidden ? null : order.address,
+      notes: order.notes && hidden ? redactText(order.notes) : order.notes,
       at: order.createdAt.toISOString(),
     })),
     visits: visits
@@ -182,14 +193,16 @@ export async function loadDesk(db: Db, farm: Farm): Promise<DeskState> {
         slot: visit.slot,
         partySize: visit.partySize,
         status: visit.status,
-        customer: visitCustomers.get(visit.customerId) ?? { name: "", phone: null },
+        customer: hidden
+          ? { name: maskName(visitCustomers.get(visit.customerId)?.name), phone: null }
+          : (visitCustomers.get(visit.customerId) ?? { name: "", phone: null }),
         guide: guide ? { nameEn: guide.nameEn, nameAr: guide.nameAr } : null,
       })),
     outbox: outboxRows
       .filter(({ message }) => message.status !== "draft")
       .map(({ message, customer }) => {
         const text = handWritten(message.body, message.actionUrl);
-        const canSend = message.status === "ready" && customer && !customer.isDemo;
+        const canSend = message.status === "ready" && customer && !customer.isDemo && !hidden;
         const sendLink = !canSend
           ? null
           : message.channel === "whatsapp" && customer.phone
@@ -203,7 +216,7 @@ export async function loadDesk(db: Db, farm: Farm): Promise<DeskState> {
           channel: message.channel,
           status: message.status,
           reason: message.reason,
-          to: customer?.name ?? "",
+          to: shownName(customer?.name ?? ""),
           body: message.body,
           sendLink,
           at: message.createdAt.toISOString(),
