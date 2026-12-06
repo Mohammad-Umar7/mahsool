@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
-const REPO_URL = "https://github.com/Mohammad-umer7/mahsool";
+const REPO_URL = "https://github.com/Mohammad-Umar7/mahsool";
 
 export function SiteFooter({ locale, t }: { locale: Locale; t: Dictionary }) {
   const href = (path: string) => `/${locale}${path}`;
