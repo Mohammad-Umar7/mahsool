@@ -57,3 +57,9 @@ export type EmirateKey = (typeof EMIRATES)[number]["key"];
 export function isEmirate(value: string | null | undefined): value is EmirateKey {
   return EMIRATES.some((emirate) => emirate.key === value);
 }
+
+/** "abu_dhabi" -> "Abu Dhabi" or "أبوظبي". Unknown keys come back unchanged. */
+export function getEmirateName(key: string, locale: "en" | "ar" = "en"): string {
+  const emirate = EMIRATES.find((item) => item.key === key);
+  return emirate ? emirate[locale] : key;
+}
