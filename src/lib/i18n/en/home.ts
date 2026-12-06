@@ -24,6 +24,9 @@ export const home = {
       live: "Live in the shop",
     },
     approve: "Yes, publish",
+    replay: "Play again",
+    try: "Try it on a demo farm",
+    illustration: "An illustration of the flow. The real run happens on the farmer's desk.",
   },
   scan: {
     eyebrow: "02 · The visitor",
@@ -31,6 +34,8 @@ export const home = {
     body: "A code on the table opens the farm: who grows these dates, what is ready today, and a walk through the grove in 3D.",
     cta: "Open a farm",
     phoneHint: "Scan me",
+    stall: "On the stall table",
+    realNote: "This code is real. Point a phone at it and {farm} opens.",
   },
   comeback: {
     eyebrow: "03 · After they leave",
@@ -40,6 +45,8 @@ export const home = {
     message: "Our first Khalas of the season is packed. Shall we send your usual two boxes?",
     reorder: "Reorder in one tap",
     consent: "Sent with consent",
+    stop: "Stop these messages",
+    note: "An example. The farmer hears every message first and says yes before it goes.",
   },
   agents: {
     eyebrow: "04 · The system",
@@ -48,12 +55,14 @@ export const home = {
     cta: "Open the agent room",
     orchestrator: "Majlis",
     orchestratorRole: "Reads every event and hands it to the right agent.",
-    list: {
-      shop: { name: "Tajir", role: "Shop agent", line: "Turns voice notes into listings, prices and stock." },
-      concierge: { name: "Mudheef", role: "Concierge", line: "Answers visitors in their language, in the farm's own words." },
-      season: { name: "Mawsim", role: "Season agent", line: "Brings past visitors back when the harvest is ready." },
-      orders: { name: "Mandoob", role: "Orders agent", line: "Confirms orders and briefs the farmer each morning." },
+    lines: {
+      tajir: "Turns voice notes into listings, prices and stock.",
+      mandoob: "Asks the farmer about each order and keeps the customer's page true.",
+      mawsim: "Brings past visitors back when the harvest is ready.",
+      mudheef: "Answers visitors in their language, in the farm's own words.",
     },
+    farmerSide: "Works for the farmer",
+    visitorSide: "Works for the visitor",
   },
   farms: {
     eyebrow: "05 · Liwa",
@@ -65,6 +74,7 @@ export const home = {
     title: "A farmer talks. A family keeps selling.",
     body: "That is the whole product.",
     cta: "Walk a farm",
+    desk: "Open the demo farmer's desk",
   },
 };
 
