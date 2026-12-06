@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { QrCode, Sprout } from "lucide-react";
+import { Concierge } from "@/components/shop/concierge";
 import { FollowForm } from "@/components/shop/follow-form";
 import { ProductCard, type ShopProduct } from "@/components/shop/product-card";
 import { StallSource } from "@/components/shop/stall-source";
 import { VisitForm } from "@/components/shop/visit-form";
 import { Chip } from "@/components/ui/chip";
 import { Reveal } from "@/components/ui/reveal";
+import { agentsOnline } from "@/lib/agents/model";
 import { getDb } from "@/lib/db/client";
 import { getFarmBySlug } from "@/lib/db/queries/farms";
 import { bookableDays, MAX_PARTY, takenSlots } from "@/lib/db/queries/visits";
@@ -95,6 +97,19 @@ export default async function FarmPage({ params, searchParams }: { params: Param
   return (
     <>
       {fromStall ? <StallSource code={farm.stallCode} /> : null}
+      <Concierge
+        farm={shopFarm}
+        online={agentsOnline()}
+        products={products.map((product) => ({
+          id: product.id,
+          nameEn: product.nameEn,
+          nameAr: product.nameAr,
+          unitEn: product.unitEn,
+          unitAr: product.unitAr,
+          priceFils: product.priceFils,
+          stock: product.stock,
+        }))}
+      />
       <FarmExperience
         farm={{ ...shopFarm, village: villageName, offersVisits: farm.offersVisits }}
         products={dates.map((product) => ({
