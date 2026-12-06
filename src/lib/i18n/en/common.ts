@@ -1,0 +1,55 @@
+export const common = {
+  brand: {
+    name: "Mahsool",
+    nameOther: "محصول",
+    tagline: "The AI agent behind every Liwa family farm.",
+  },
+  nav: {
+    farms: "Farms",
+    how: "How it works",
+    agents: "Agents",
+    host: "Host",
+    cart: "Cart",
+    switchLanguage: "العربية",
+    menu: "Menu",
+    close: "Close",
+    skip: "Skip to content",
+  },
+  actions: {
+    back: "Back",
+    next: "Next",
+    cancel: "Cancel",
+    confirm: "Confirm",
+    save: "Save",
+    send: "Send",
+    retry: "Try again",
+    learnMore: "Learn more",
+    viewAll: "View all",
+    loading: "Loading",
+  },
+  demo: {
+    chip: "Demo farm",
+    long: "Demo data. Our first pilot farms from Liwa will replace it.",
+  },
+  footer: {
+    line: "Built in the UAE for the family farms of Al Dhafra.",
+    hackathon: "Tatweer Hackathon, Edition 2 · Community track",
+    team: "Team Last Commit",
+    privacy: "We only keep your details if you say yes.",
+    openSource: "Open source on GitHub",
+  },
+  units: {
+    kg: "kg",
+    box: "box",
+    boxes: "boxes",
+    each: "each",
+  },
+  errors: {
+    generic: "Something went wrong. Please try again.",
+    notFoundTitle: "This page is not on the map.",
+    notFoundBody: "The link may be old, or the farm may have moved.",
+    goHome: "Back to the start",
+  },
+};
+
+export type CommonDictionary = typeof common;
