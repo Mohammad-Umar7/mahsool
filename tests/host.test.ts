@@ -72,7 +72,7 @@ describe("resetting the demo", () => {
     expect(await listAllProducts(db, real.id)).toHaveLength(1);
   });
 
-  it("counts real orders apart from demo ones", async () => {
+  it("counts an order as real only when a real farm received it", async () => {
     const db = await createTestDb();
     await seedDemo(db);
     const start = await hostOverview(db);
@@ -81,18 +81,39 @@ describe("resetting the demo", () => {
     expect(start.totals.realOrders).toBe(0);
     expect(start.totals.orders).toBeGreaterThan(0);
 
-    await createOrder(db, {
+    const customer = { name: "Salem Example", phone: "+971501112233", locale: "en" as const, emirate: "dubai" };
+    // A real visitor trying the demo farm: nobody will pack it, so it is not proof of anything.
+    const onDemo = await createOrder(db, {
       farmId: FARM,
       lines: [{ productId: DABBAS, qty: 1 }],
-      customer: { name: "Salem Example", phone: "+971501112233", locale: "en", emirate: "dubai" },
+      customer,
+      fulfilment: "pickup",
+      payment: "cash_on_delivery",
+      source: "web",
+    });
+    expect(onDemo.ok).toBe(true);
+    const afterDemo = await hostOverview(db);
+    expect(afterDemo.totals.realOrders).toBe(0);
+    expect(afterDemo.totals.revenueFils).toBe(0);
+    expect(afterDemo.sources).toEqual([]);
+    expect(afterDemo.farms.find((row) => row.farm.id === FARM)!.openOrders).toBeGreaterThan(0);
+
+    const real = await createFarm(db, { nameEn: "Real Farm", nameAr: "مزرعة حقيقية", village: "mezairaa", farmerName: "بو حمد" });
+    await db.insert(products).values({ id: "prod_real_1", farmId: real.id, nameEn: "Khalas", nameAr: "خلاص", priceFils: 4000, stock: 5, status: "live" });
+    const onReal = await createOrder(db, {
+      farmId: real.id,
+      lines: [{ productId: "prod_real_1", qty: 2 }],
+      customer,
       fulfilment: "pickup",
       payment: "cash_on_delivery",
       source: "stall-qr",
     });
+    expect(onReal.ok).toBe(true);
     const next = await hostOverview(db);
+    expect(next.totals.realFarms).toBe(1);
     expect(next.totals.realOrders).toBe(1);
+    expect(next.totals.revenueFils).toBe(8000);
     expect(next.sources).toEqual([{ source: "stall-qr", orders: 1 }]);
-    expect(next.farms.find((row) => row.farm.id === FARM)!.openOrders).toBeGreaterThan(0);
   });
 });
 

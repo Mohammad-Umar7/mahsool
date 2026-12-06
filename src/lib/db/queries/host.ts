@@ -177,8 +177,21 @@ export async function hostOverview(db: Db, now: Date = new Date()): Promise<Host
       .from(agentRuns)
       .where(and(gte(agentRuns.startedAt, new Date(now.getTime() - 24 * 60 * 60 * 1000)), eq(agentRuns.isEval, false))),
     db.select({ n: count() }).from(events).where(eq(events.status, "pending")),
-    db.select({ source: orders.source, n: count() }).from(orders).where(eq(orders.isDemo, false)).groupBy(orders.source),
+    db
+      .select({ farmId: orders.farmId, source: orders.source, n: count() })
+      .from(orders)
+      .where(eq(orders.isDemo, false))
+      .groupBy(orders.farmId, orders.source),
   ]);
+
+  // An order only counts as real when a real farm received it.
+  const demoFarms = new Set(allFarms.filter((farm) => farm.isDemo).map((farm) => farm.id));
+  const realOrderRows = orderRows.filter((row) => !row.isDemo && !demoFarms.has(row.farmId));
+  const bySource = new Map<string, number>();
+  for (const row of sourceRows) {
+    if (demoFarms.has(row.farmId)) continue;
+    bySource.set(row.source, (bySource.get(row.source) ?? 0) + row.n);
+  }
 
   const perFarm = allFarms.map((farm): HostFarm => {
     const mine = orderRows.filter((row) => row.farmId === farm.id);
@@ -201,15 +214,13 @@ export async function hostOverview(db: Db, now: Date = new Date()): Promise<Host
       farms: allFarms.length,
       realFarms: allFarms.filter((farm) => !farm.isDemo).length,
       orders: orderRows.reduce((sum, row) => sum + row.n, 0),
-      realOrders: orderRows.filter((row) => !row.isDemo).reduce((sum, row) => sum + row.n, 0),
-      revenueFils: orderRows
-        .filter((row) => !row.isDemo && row.status !== "cancelled")
-        .reduce((sum, row) => sum + Number(row.total), 0),
+      realOrders: realOrderRows.reduce((sum, row) => sum + row.n, 0),
+      revenueFils: realOrderRows.filter((row) => row.status !== "cancelled").reduce((sum, row) => sum + Number(row.total), 0),
       followers: followRows.reduce((sum, row) => sum + row.n, 0),
       visits: visitRows[0]?.n ?? 0,
       runs24h: runRows[0]?.n ?? 0,
       waitingEvents: eventRows[0]?.n ?? 0,
     },
-    sources: sourceRows.map((row) => ({ source: row.source, orders: row.n })).sort((a, b) => b.orders - a.orders),
+    sources: [...bySource].map(([source, n]) => ({ source, orders: n })).sort((a, b) => b.orders - a.orders),
   };
 }
