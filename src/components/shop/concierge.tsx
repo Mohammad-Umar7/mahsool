@@ -26,7 +26,7 @@ export type ConciergeProduct = {
   stock: number;
 };
 
-type Farm = { id: string; slug: string; nameEn: string; nameAr: string; deliveryFils: number };
+type Farm = { id: string; slug: string; nameEn: string; nameAr: string; deliveryFils: number; isDemo: boolean };
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -54,6 +54,7 @@ function BasketCard({ card, farm, products }: { card: Extract<UiCard, { type: "b
           farmNameEn: farm.nameEn,
           farmNameAr: farm.nameAr,
           farmDeliveryFils: farm.deliveryFils,
+          farmIsDemo: farm.isDemo,
           nameEn: product!.nameEn,
           nameAr: product!.nameAr,
           unitEn: product!.unitEn,

@@ -26,7 +26,7 @@ export type ShopProduct = {
   byAgent: boolean;
 };
 
-export type ShopFarm = { id: string; slug: string; nameEn: string; nameAr: string; deliveryFils: number };
+export type ShopFarm = { id: string; slug: string; nameEn: string; nameAr: string; deliveryFils: number; isDemo: boolean };
 
 export function ProductCard({ product, farm }: { product: ShopProduct; farm: ShopFarm }) {
   const { t, locale } = useI18n();
@@ -79,6 +79,7 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
                 farmNameEn: farm.nameEn,
                 farmNameAr: farm.nameAr,
                 farmDeliveryFils: farm.deliveryFils,
+                farmIsDemo: farm.isDemo,
                 nameEn: product.nameEn,
                 nameAr: product.nameAr,
                 unitEn: product.unitEn,

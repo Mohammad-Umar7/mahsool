@@ -64,6 +64,7 @@ export default async function FarmPage({ params, searchParams }: { params: Param
     nameEn: farm.nameEn,
     nameAr: farm.nameAr,
     deliveryFils: farm.deliveryFils,
+    isDemo: farm.isDemo,
   };
   const groups = KIND_ORDER.map((kind) => ({
     kind,

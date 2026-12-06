@@ -12,6 +12,8 @@ export type CartLine = {
   farmNameAr: string;
   /** Shown as an estimate; the server sets the real fee when the order is placed. */
   farmDeliveryFils: number;
+  /** A demo farm delivers nothing; the checkout says so before any details are typed. */
+  farmIsDemo?: boolean;
   nameEn: string;
   nameAr: string;
   unitEn: string;
