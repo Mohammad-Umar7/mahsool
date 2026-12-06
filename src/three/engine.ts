@@ -169,7 +169,8 @@ export class FarmEngine {
     this.pixelRatio = Math.min(window.devicePixelRatio || 1, high ? 1.75 : 1.25);
     this.renderer.setPixelRatio(this.pixelRatio);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    // Neutral keeps the sand and sky the colours they were painted.
+    this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -216,6 +217,34 @@ export class FarmEngine {
       }
     }
     this.scene.add(buildLadder(this.materials, this.layout));
+
+    /* Reflections for brass, steel and glass ------------------------------- */
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const envScene = new THREE.Scene();
+    const envGeometry = new THREE.SphereGeometry(10, 24, 12);
+    const envColours = new Float32Array(envGeometry.attributes.position!.count * 3);
+    const envTop = new THREE.Color("#6f8fd0");
+    const envHorizon = new THREE.Color("#ffd9a8");
+    const envGround = new THREE.Color("#a8703f");
+    const envMix = new THREE.Color();
+    for (let index = 0; index < envGeometry.attributes.position!.count; index += 1) {
+      const y = envGeometry.attributes.position!.getY(index) / 10;
+      if (y >= 0) envMix.copy(envHorizon).lerp(envTop, Math.pow(y, 0.6));
+      else envMix.copy(envHorizon).lerp(envGround, Math.min(1, -y * 4));
+      envColours.set([envMix.r, envMix.g, envMix.b], index * 3);
+    }
+    envGeometry.setAttribute("color", new THREE.BufferAttribute(envColours, 3));
+    const envMaterial = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
+    envScene.add(new THREE.Mesh(envGeometry, envMaterial));
+    const environment = pmrem.fromScene(envScene, 0.03).texture;
+    for (const metal of [this.materials.brass, this.materials.steel, this.materials.glass, this.materials.porcelain]) {
+      metal.envMap = environment;
+      metal.envMapIntensity = 0.9;
+    }
+    pmrem.dispose();
+    envGeometry.dispose();
+    envMaterial.dispose();
+    this.disposables.push(environment);
 
     /* Sky, light, life ----------------------------------------------------- */
     this.sky = createSky();
@@ -464,6 +493,17 @@ export class FarmEngine {
     const dt = Math.min(0.05, Math.max(0.001, (now - this.last) / 1000));
     this.pace(now - this.last);
     this.last = now;
+    this.step(dt);
+    this.renderer.render(this.scene, this.camera);
+  };
+
+  /** Run the farm forward without waiting for the screen. For tests and screenshots. */
+  advance(seconds: number): void {
+    for (let left = seconds; left > 0; left -= 1 / 30) this.step(1 / 30);
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  private step(dt: number): void {
     this.elapsed += dt;
     this.frame += 1;
 
@@ -480,9 +520,7 @@ export class FarmEngine {
     this.updateShadowFocus();
     if (this.frame % 5 === 0) this.updateHotspots();
     this.updateMarker();
-
-    this.renderer.render(this.scene, this.camera);
-  };
+  }
 
   /** Drop the resolution when frames run long, so walking stays smooth. */
   private pace(ms: number): void {
@@ -535,6 +573,8 @@ export class FarmEngine {
     uniforms.uSunIntensity.value = air.sunIntensity * air.disc;
     uniforms.uSkyTop.value.copy(air.skyTop);
     uniforms.uSkyHorizon.value.copy(air.skyHorizon);
+
+    this.palms.setLight(air.sunColor, THREE.MathUtils.clamp(0.12 + air.sunIntensity * air.disc * 0.3, 0.12, 1));
 
     // Lanterns come on as the light goes, with a slight flicker.
     const flicker = 0.92 + 0.08 * Math.sin(this.elapsed * 9.1) * Math.sin(this.elapsed * 3.7);
@@ -817,8 +857,8 @@ export class FarmEngine {
       sprite.visible = Boolean(item);
       if (!item) return;
       sprite.position.copy(item.center);
-      sprite.material.opacity = THREE.MathUtils.clamp(1.5 - item.distance / 8, 0.25, 1) * pulse;
-      sprite.scale.setScalar(0.042 + 0.006 * pulse);
+      sprite.material.opacity = THREE.MathUtils.clamp(1.7 - item.distance / 8, 0.55, 1) * pulse;
+      sprite.scale.setScalar(0.052 + 0.008 * pulse);
     });
   }
 
@@ -977,7 +1017,7 @@ function drawHotspot(): THREE.CanvasTexture {
   const context = element.getContext("2d")!;
   const centre = size / 2;
   context.clearRect(0, 0, size, size);
-  context.fillStyle = "rgba(16, 19, 14, 0.42)";
+  context.fillStyle = "rgba(16, 19, 14, 0.62)";
   context.beginPath();
   context.arc(centre, centre, 46, 0, TWO_PI);
   context.fill();
