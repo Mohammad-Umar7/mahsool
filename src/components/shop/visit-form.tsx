@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CalendarCheck } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
+import { VISIT_SUGGESTION_EVENT, type VisitSuggestion } from "@/components/shop/concierge";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { postJson } from "@/lib/http/post";
@@ -36,6 +37,18 @@ export function VisitForm({
   const [error, setError] = useState<string | null>(null);
   const [code, setCode] = useState<string | null>(null);
   const [justTaken, setJustTaken] = useState<Array<{ day: string; slot: Slot }>>([]);
+
+  // The farm's host can suggest a day and a time; the visitor still sends the request himself.
+  useEffect(() => {
+    const onSuggestion = (event: Event) => {
+      const { day: suggestedDay, slot: suggestedSlot, partySize } = (event as CustomEvent<VisitSuggestion>).detail;
+      if (days.includes(suggestedDay)) setDay(suggestedDay);
+      setSlot(suggestedSlot);
+      setParty(Math.min(maxParty, Math.max(1, partySize)));
+    };
+    window.addEventListener(VISIT_SUGGESTION_EVENT, onSuggestion);
+    return () => window.removeEventListener(VISIT_SUGGESTION_EVENT, onSuggestion);
+  }, [days, maxParty]);
 
   const isTaken = (candidate: Slot) =>
     [...taken, ...justTaken].some((entry) => entry.day === day && entry.slot === candidate);
