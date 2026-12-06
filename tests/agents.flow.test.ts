@@ -7,7 +7,7 @@ import { createTestDb, type Db } from "@/lib/db/client";
 import { followFarm, upsertCustomer } from "@/lib/db/queries/customers";
 import { claimEvent, getEvent, listPendingEvents } from "@/lib/db/queries/events";
 import { getFarmById, getProduct, listAllProducts } from "@/lib/db/queries/farms";
-import { createOrder, getOrderById } from "@/lib/db/queries/orders";
+import { createOrder, getOrderById, setOrderStatus } from "@/lib/db/queries/orders";
 import { agentRuns, farmerMessages, farmMemory, follows, outbox, type Farm } from "@/lib/db/schema";
 import { seedDemo } from "@/lib/db/seed";
 
@@ -190,6 +190,31 @@ describe("agents working together", () => {
     expect(said.some((row) => row.role === "agent" && row.agent === "mandoob")).toBe(true);
 
     await decideApproval(db, pending!.id, "approved", "farmer:tap", FARM);
+    expect((await getOrderById(db, placed.order.id))!.order.status).toBe("confirmed");
+  });
+
+  it("retires a question the farmer has already settled another way", async () => {
+    const placed = await createOrder(db, {
+      farmId: FARM,
+      lines: [{ productId: DABBAS, qty: 1 }],
+      customer: { name: "Salem Example", phone: "+971501112233", locale: "en", emirate: "dubai" },
+      fulfilment: "pickup",
+      payment: "cash_on_delivery",
+      source: "web",
+    });
+    if (!placed.ok) throw new Error("order failed");
+    const event = (await getEvent(db, placed.eventId))!;
+    await claimEvent(db, event.id);
+    const { deps: d } = deps([{ call: [{ name: "confirm_order", input: { code: placed.order.code } }] }, { say: "وصل طلب جديد." }]);
+    await handleEvent(d, event);
+    const [asked] = await listPendingApprovals(db, FARM);
+    expect(asked!.kind).toBe("confirm_order");
+
+    // He accepts it with a tap on the order itself, not on the question.
+    await setOrderStatus(db, placed.order.id, "confirmed", "farmer");
+
+    expect(await listPendingApprovals(db, FARM)).toHaveLength(0);
+    expect((await decideApproval(db, asked!.id, "approved", "farmer:tap", FARM)).ok).toBe(false);
     expect((await getOrderById(db, placed.order.id))!.order.status).toBe("confirmed");
   });
 
