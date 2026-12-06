@@ -116,6 +116,8 @@ export async function createOrder(db: Db, input: OrderInput): Promise<OrderResul
           totalFils: subtotal + delivery,
           payment: input.payment,
           source: input.source,
+          // Nobody will pack an order placed on a demo farm, so it never counts as a real one.
+          isDemo: farm.isDemo,
         })
         .returning();
 
