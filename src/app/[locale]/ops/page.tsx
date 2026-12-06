@@ -15,14 +15,12 @@ import { listRuns } from "@/lib/agents/trace";
 import { getDb } from "@/lib/db/client";
 import { listPendingEvents } from "@/lib/db/queries/events";
 import type { AgentKey } from "@/lib/db/schema";
+import { demoDeskPath } from "@/lib/domain/demo";
 import { fill, getDictionary, pick, resolveLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
 type Params = Promise<{ locale: string }>;
-
-/** The demo farm whose farmer's desk anyone may try. Its link is public on purpose. */
-const DEMO_DESK = "demo-voice-bayt-al-dabbas";
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const t = getDictionary(resolveLocale((await params).locale));
@@ -62,7 +60,7 @@ export default async function OpsPage({ params }: { params: Params }) {
           </div>
           {!online ? <p className="mt-4 max-w-2xl rounded-2xl bg-dune-100 p-4 leading-relaxed text-ink-2">{copy.hero.offlineBody}</p> : null}
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <LinkButton href={`/${locale}/voice/${DEMO_DESK}`} size="lg" arrow>
+            <LinkButton href={demoDeskPath(locale)} size="lg" arrow>
               {copy.hero.try}
             </LinkButton>
             <p className="max-w-xs text-sm leading-relaxed text-mute">{copy.hero.tryNote}</p>
