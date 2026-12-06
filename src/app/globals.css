@@ -240,7 +240,8 @@
 
 /* While the visitor walks the farm, the scene owns the whole screen. */
 html[data-walking] body > header,
-html[data-walking] header.fixed {
+html[data-walking] header.fixed,
+html[data-walking] [data-concierge] {
   display: none;
 }
 
