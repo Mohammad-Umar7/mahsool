@@ -243,3 +243,9 @@ html[data-walking] body > header,
 html[data-walking] header.fixed {
   display: none;
 }
+
+/* The farmer's desk is its own app: the public site's header and footer step aside. */
+html[data-desk] body > header.fixed,
+html[data-desk] body > footer {
+  display: none;
+}
