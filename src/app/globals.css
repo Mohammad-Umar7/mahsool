@@ -59,6 +59,7 @@
   --animate-pulse-ring: pulse-ring 1.8s var(--ease-out-expo) infinite;
   --animate-drift: drift 14s ease-in-out infinite;
   --animate-caret: caret 1s steps(1) infinite;
+  --animate-halo: halo 1.8s var(--ease-out-expo) infinite;
 
   @keyframes pulse-ring {
     0% {
@@ -77,6 +78,15 @@
     }
     50% {
       transform: translate3d(0, -10px, 0);
+    }
+  }
+  /* A ring that leaves a wide button without growing as wide as the page. */
+  @keyframes halo {
+    0% {
+      box-shadow: 0 0 0 0 rgb(16 19 14 / 0.32);
+    }
+    100% {
+      box-shadow: 0 0 0 16px rgb(16 19 14 / 0);
     }
   }
   @keyframes caret {
