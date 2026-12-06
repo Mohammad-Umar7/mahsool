@@ -51,22 +51,33 @@ export function RevealWords({
   const reduce = useReducedMotion();
   const words = text.split(" ");
   if (reduce) return <span className={className}>{text}</span>;
+  // The observer sits on the outer span: the words themselves start clipped
+  // out of view, so they would never report as "in view" on their own.
   return (
-    <span className={className} aria-label={text}>
+    <motion.span
+      className={className}
+      aria-label={text}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ delayChildren: delay, staggerChildren: step }}
+    >
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} aria-hidden="true" className="inline-block overflow-hidden align-bottom">
+        <span
+          key={`${word}-${index}`}
+          aria-hidden="true"
+          className="inline-block overflow-hidden pb-[0.12em] align-bottom"
+        >
           <motion.span
             className="inline-block"
-            initial={{ y: "110%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            transition={{ duration: 0.9, delay: delay + index * step, ease: EASE }}
+            variants={{ hidden: { y: "115%" }, show: { y: "0%" } }}
+            transition={{ duration: 0.9, ease: EASE }}
           >
             {word}
             {index < words.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}
-    </span>
+    </motion.span>
   );
 }
