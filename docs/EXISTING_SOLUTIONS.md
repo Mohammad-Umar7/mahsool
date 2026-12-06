@@ -77,8 +77,8 @@ orders, agents with guardrails, and a host page for bringing real farms on.
    sent unless it was.
 5. **Everything the agents do is visible**, step by step, on a public page.
 6. **It is made for Liwa**: Gulf Arabic first, the villages of the crescent,
-   the date varieties grown there, and a farm you can walk through that looks
-   like a Liwa farm.
+   the date varieties its farms sell, and a farm you can walk through that is
+   drawn to look like a Liwa farm.
 
 ## What we have not proved yet
 
