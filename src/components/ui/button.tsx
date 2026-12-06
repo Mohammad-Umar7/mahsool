@@ -38,7 +38,7 @@ type CommonProps = {
 function Inner({ arrow, children }: { arrow?: boolean; children: ReactNode }) {
   return (
     <>
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-2">{children}</span>
       {arrow ? (
         <ArrowRight
           aria-hidden="true"
