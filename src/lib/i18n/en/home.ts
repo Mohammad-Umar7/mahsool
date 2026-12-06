@@ -1,0 +1,71 @@
+export const home = {
+  hero: {
+    eyebrow: "Liwa · Al Dhafra",
+    title: "The harvest shouldn't end when the festival does.",
+    sub: "Mahsool gives every family farm in Liwa its own AI agent. The farmer sends a voice note. The agent runs the shop.",
+    primary: "Walk a farm",
+    secondary: "Watch the agents work",
+    scroll: "Scroll",
+    sceneNote: "Liwa at golden hour, drawn live in your browser.",
+  },
+  voice: {
+    eyebrow: "01 · The farmer",
+    title: "One voice note. That's the whole job.",
+    body: "No app, no forms, no passwords. The farmer talks the way he already does. His agent listens, builds the listing in Arabic and English, and asks before anything goes live.",
+    exampleLabel: "Example voice note",
+    transcript: "عندي أربعين كرتون خلاص، الكرتون بستين درهم.",
+    transcriptGloss: "“I have forty boxes of Khalas, sixty dirhams a box.”",
+    steps: {
+      heard: "Heard",
+      understood: "Understood",
+      understoodDetail: "Khalas · 40 boxes · AED 60",
+      drafted: "Listing drafted in two languages",
+      waiting: "Waiting for his yes",
+      live: "Live in the shop",
+    },
+    approve: "Yes, publish",
+  },
+  scan: {
+    eyebrow: "02 · The visitor",
+    title: "Scan at the stall. Keep the farm in your pocket.",
+    body: "A code on the table opens the farm: who grows these dates, what is ready today, and a walk through the grove in 3D.",
+    cta: "Open a farm",
+    phoneHint: "Scan me",
+  },
+  comeback: {
+    eyebrow: "03 · After they leave",
+    title: "When the next harvest is ready, they hear first.",
+    body: "Only people who asked to be told. One message, one tap to reorder, and an unsubscribe that works.",
+    messageFrom: "From the farm",
+    message: "Our first Khalas of the season is packed. Shall we send your usual two boxes?",
+    reorder: "Reorder in one tap",
+    consent: "Sent with consent",
+  },
+  agents: {
+    eyebrow: "04 · The system",
+    title: "Four agents. One majlis.",
+    body: "Each agent has one job, its own tools and hard limits. Every step is logged, and you can watch it happen.",
+    cta: "Open the agent room",
+    orchestrator: "Majlis",
+    orchestratorRole: "Reads every event and hands it to the right agent.",
+    list: {
+      shop: { name: "Tajir", role: "Shop agent", line: "Turns voice notes into listings, prices and stock." },
+      concierge: { name: "Mudheef", role: "Concierge", line: "Answers visitors in their language, in the farm's own words." },
+      season: { name: "Mawsim", role: "Season agent", line: "Brings past visitors back when the harvest is ready." },
+      orders: { name: "Mandoob", role: "Orders agent", line: "Confirms orders and briefs the farmer each morning." },
+    },
+  },
+  farms: {
+    eyebrow: "05 · Liwa",
+    title: "Start with a farm.",
+    body: "Every farm has a page, a story and a grove you can walk.",
+    cta: "See all farms",
+  },
+  closing: {
+    title: "A farmer talks. A family keeps selling.",
+    body: "That is the whole product.",
+    cta: "Walk a farm",
+  },
+};
+
+export type HomeDictionary = typeof home;
