@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:generate": "drizzle-kit generate",
+    "db:generate": "drizzle-kit generate && tsx scripts/embed-migrations.ts",
     "db:seed": "tsx scripts/seed.ts",
     "evals": "tsx evals/run.ts"
   },
