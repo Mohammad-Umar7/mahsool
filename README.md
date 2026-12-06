@@ -118,7 +118,7 @@ Postgres (PGlite) in `./.data` and seeds the demo farms on first start.
 | Command | What it does |
 |---|---|
 | `npm run dev` | The app, on port 3000 |
-| `npm test` | 54 tests: the shop, the guardrails, the agent loop and the agents working together |
+| `npm test` | 56 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk |
 | `npm run typecheck` / `npm run lint` | TypeScript strict, ESLint |
 | `npm run evals` | Ten scenarios against the real model, checked in the database. Needs a key and spends tokens |
 | `npm run db:seed` | Put the demo farms back as they were. Real farms are untouched |
@@ -127,7 +127,8 @@ Things to try:
 
 - **As a visitor:** open a farm, walk it, add dates to the cart, place an order, ask the host a question.
 - **As the farmer of a demo farm:** open `/ar/voice/demo-voice-bayt-al-dabbas`
-  (this demo link is public on purpose) and say or type
+  (this demo link is public on purpose, so it shows no customer's phone or
+  address) and say or type
   `عندي أربعين كرتون خلاص، الكرتون بستين درهم`.
 - **As the pilot team:** set `HOST_PASSCODE`, open `/en/host`, add a farm, and
   send the farmer his private link.

@@ -110,6 +110,8 @@ loop, tools and guardrails with no network.
   demo farm. For a real farm it shows the steps, not the words. The host sees the words.
 - The farmer's desk is the one screen with real contact details, because he
   needs them to deliver. It is reachable only through the farm's private link.
+  The demo farms' desk links are public so anyone can try them, so a demo desk
+  never carries a phone number, an address or a full name.
 - Consent text is stored with each follow, and every message carries an unsubscribe link.
 
 ## The farmer's desk
