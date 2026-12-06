@@ -93,6 +93,11 @@ export function CheckoutForm() {
   return (
     <form onSubmit={submit} className="grid gap-8 lg:grid-cols-[1fr_24rem]">
       <div className="grid gap-5 rounded-3xl border border-line bg-card p-6 sm:p-8">
+        {first.farmIsDemo ? (
+          <p role="note" className="rounded-2xl bg-sun-100 p-4 text-[0.95rem] leading-relaxed text-ink">
+            {copy.demoNotice}
+          </p>
+        ) : null}
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label={copy.name}>
             <Input value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" required minLength={2} />

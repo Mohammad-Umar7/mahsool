@@ -76,6 +76,7 @@ export const shop = {
     cod: "Cash on delivery",
     bank: "Bank transfer",
     paymentNote: "No card is taken here. You pay the farm directly, after it confirms your order.",
+    demoNotice: "This is a demo farm. You can send the order to see how Mahsool works, but nothing will be delivered, nothing is charged, and nobody will contact you.",
     follow: "Tell me when this farm's next harvest is ready.",
     consent: "I agree that {farm} may message me about its next harvest. I can stop at any time.",
     place: "Send order request",
