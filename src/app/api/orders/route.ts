@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { reactToEvent } from "@/lib/agents/react";
 import { getDb } from "@/lib/db/client";
 import { getFarmById } from "@/lib/db/queries/farms";
 import { createOrder } from "@/lib/db/queries/orders";
@@ -9,6 +11,7 @@ import { orderRequestSchema } from "@/lib/http/schemas";
 import { fill, getDictionary, pick } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 120;
 
 /** Place an order request. The farm is paid directly; no card is handled here. */
 export async function POST(request: Request) {
@@ -61,5 +64,7 @@ export async function POST(request: Request) {
     return fail(problem.code === "farm_not_found" ? 404 : 409, problem.code);
   }
 
+  // Once the visitor has their answer, Mandoob tells the farmer about the order.
+  after(() => reactToEvent(result.eventId));
   return ok({ code: result.order.code, eventId: result.eventId }, 201);
 }
