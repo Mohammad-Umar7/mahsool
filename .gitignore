@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+next-env.d.ts
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# local database (PGlite data directory)
+.data/
+
+# tooling
+.vercel/
+.claude/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# eval runs keep only the latest summary in git
+evals/results/*.raw.json
