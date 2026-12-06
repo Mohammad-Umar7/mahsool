@@ -49,6 +49,7 @@ export type WalkFarm = {
   nameAr: string;
   village: string;
   offersVisits: boolean;
+  deliveryFils: number;
 };
 
 type Picked = { variety: string; palm: number; added: boolean };
@@ -200,6 +201,7 @@ export function FarmExperience({
       farmSlug: farm.slug,
       farmNameEn: farm.nameEn,
       farmNameAr: farm.nameAr,
+      farmDeliveryFils: farm.deliveryFils,
       nameEn: product.nameEn,
       nameAr: product.nameAr,
       unitEn: product.unitEn,

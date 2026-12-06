@@ -10,6 +10,8 @@ export type CartLine = {
   farmSlug: string;
   farmNameEn: string;
   farmNameAr: string;
+  /** Shown as an estimate; the server sets the real fee when the order is placed. */
+  farmDeliveryFils: number;
   nameEn: string;
   nameAr: string;
   unitEn: string;
@@ -65,7 +67,7 @@ export const useCart = create<CartState>()(
       clear: () => set({ lines: [] }),
       setSource: (source) => set({ source }),
     }),
-    { name: "mahsool-cart", version: 1 },
+    { name: "mahsool-cart", version: 2, migrate: () => ({ lines: [], source: null }) },
   ),
 );
 
