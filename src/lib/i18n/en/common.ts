@@ -34,6 +34,10 @@ export const common = {
   pictures: {
     alt: "Illustration",
     note: "Pictures are illustrations made with AI. They are not photos of these farms or of their goods.",
+    farmPhoto: "Farm photo",
+    photoAlt: "Photo from the farm",
+    noteMixed:
+      "Pictures marked \u201cFarm photo\u201d were taken by the farm itself. The others are illustrations made with AI, not photos of these farms or of their goods.",
   },
   footer: {
     line: "Built in the UAE for the family farms of Al Dhafra.",
