@@ -8,6 +8,7 @@ import {
   text,
   timestamp,
   uniqueIndex,
+  type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
@@ -46,6 +47,8 @@ export const farms = pgTable(
     offersVisits: boolean("offers_visits").notNull().default(true),
     isDemo: boolean("is_demo").notNull().default(false),
     status: text("status", { enum: ["draft", "live", "paused"] }).notNull().default("live"),
+    /** The farmer's own photo of the farm, shown on its card. Null until he adds one. */
+    coverPhotoId: text("cover_photo_id").references((): AnyPgColumn => photos.id, { onDelete: "set null" }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -81,10 +84,41 @@ export const products = pgTable(
     status: text("status", { enum: ["draft", "live", "paused"] }).notNull().default("draft"),
     /** Who last changed the listing: an agent run, or a person. */
     updatedBy: text("updated_by").notNull().default("seed"),
+    /** The farmer's own photo of this product. Null means the shop shows an illustration. */
+    photoId: text("photo_id").references((): AnyPgColumn => photos.id, { onDelete: "set null" }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (table) => [index("products_farm_idx").on(table.farmId)],
+);
+
+/**
+ * A photo the farmer took himself: of one product, or of the farm.
+ *
+ * The picture is kept in the row as base64 text. A pilot's photos add up to a
+ * few megabytes, and one database is one thing to back up and one thing to
+ * deploy. When that stops being true they belong in object storage, and only
+ * `src/lib/photos/store.ts` has to change.
+ *
+ * A row is never edited. A new photo is a new row with a new id, so the
+ * address of a photo can be cached for good.
+ */
+export const photos = pgTable(
+  "photos",
+  {
+    id: text("id").primaryKey(),
+    farmId: text("farm_id")
+      .notNull()
+      .references(() => farms.id, { onDelete: "cascade" }),
+    mime: text("mime", { enum: ["image/jpeg"] }).notNull().default("image/jpeg"),
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
+    /** Size of the picture itself, before base64. */
+    bytes: integer("bytes").notNull(),
+    data: text("data").notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [index("photos_farm_idx").on(table.farmId)],
 );
 
 export const harvestUpdates = pgTable(
@@ -573,6 +607,7 @@ export const outboxRelations = relations(outbox, ({ one }) => ({
 
 export type Farm = typeof farms.$inferSelect;
 export type Product = typeof products.$inferSelect;
+export type Photo = typeof photos.$inferSelect;
 export type HarvestUpdate = typeof harvestUpdates.$inferSelect;
 export type Guide = typeof guides.$inferSelect;
 export type Customer = typeof customers.$inferSelect;
