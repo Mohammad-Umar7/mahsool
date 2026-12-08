@@ -56,7 +56,10 @@ and it does not take payments (the customer pays the farm directly).
 4. On the phone with him, or beside him: he opens the link, presses the
    microphone and says what he has. For example: «عندي أربعين كرتون خلاص، الكرتون بستين درهم».
 5. He hears what the agent prepared and taps **نعم**. The listing is live.
-6. Open **Stall QR**, save the SVG and send it to him to print for his table or his WhatsApp status.
+6. Ask him to open **الرف** (Shelf) and tap the picture beside a listing to add
+   his own photo, and one of the farm. It is optional. Until he does, the shop
+   shows an illustration, and says that it is one.
+7. Open **Stall QR**, save the SVG and send it to him to print for his table or his WhatsApp status.
 
 If the microphone does not work on his phone, he can type the same sentence.
 
@@ -98,6 +101,9 @@ farmer expected that it did not do, and whether the visitor trusted the page eno
 - Consent text is stored with every follow; every message has an unsubscribe link.
 - Farmers' and customers' details never reach the model or the public agent room.
 - Delete anyone's data when they ask.
+- A farmer's photo is cleaned of its location data before it is stored, but
+  nobody checks what it shows. Look at a new farm's shop after he adds photos:
+  no faces of people who did not agree, no car plates, no documents.
 
 ## Partnership proof
 
