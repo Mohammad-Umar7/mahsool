@@ -11,6 +11,7 @@ const makeToken = customAlphabet(idAlphabet, 28);
 export type IdPrefix =
   | "farm"
   | "prod"
+  | "photo"
   | "harv"
   | "guide"
   | "cust"
