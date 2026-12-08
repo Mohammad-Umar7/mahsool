@@ -16,7 +16,7 @@ export function toPublicFarm(farm: Farm): PublicFarm {
 export type FarmCard = PublicFarm & {
   productCount: number;
   fromFils: number | null;
-  topProducts: Array<Pick<Product, "id" | "nameEn" | "nameAr" | "variety" | "kind">>;
+  topProducts: Array<Pick<Product, "id" | "nameEn" | "nameAr" | "variety" | "kind" | "photoId">>;
 };
 
 export async function listFarms(db: DbOrTx): Promise<FarmCard[]> {
@@ -41,6 +41,7 @@ export async function listFarms(db: DbOrTx): Promise<FarmCard[]> {
         nameAr: product.nameAr,
         variety: product.variety,
         kind: product.kind,
+        photoId: product.photoId,
       })),
     };
   });

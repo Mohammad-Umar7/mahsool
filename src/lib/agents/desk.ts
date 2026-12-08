@@ -4,7 +4,7 @@ import { countActiveFollowers } from "@/lib/db/queries/customers";
 import { listAllProducts } from "@/lib/db/queries/farms";
 import { listOrdersForFarm, NEXT_STATUSES } from "@/lib/db/queries/orders";
 import { listVisitsForFarm } from "@/lib/db/queries/visits";
-import { customers, farmerMessages, type AgentKey, type Farm, type OrderStatus } from "@/lib/db/schema";
+import { customers, farmerMessages, type AgentKey, type Farm, type OrderStatus, type Product } from "@/lib/db/schema";
 import { maskName, redactText } from "@/lib/domain/privacy";
 import { listPendingApprovals } from "./approvals";
 import { agentsOnline, modelId } from "./model";
@@ -77,6 +77,10 @@ export type DeskOutbox = {
 
 export type DeskListing = {
   id: string;
+  kind: Product["kind"];
+  variety: string | null;
+  /** The farmer's own photo of it, if he added one. */
+  photoId: string | null;
   nameEn: string;
   nameAr: string;
   unitEn: string;
@@ -88,7 +92,16 @@ export type DeskListing = {
 };
 
 export type DeskState = {
-  farm: { id: string; slug: string; nameEn: string; nameAr: string; farmerName: string; isDemo: boolean };
+  farm: {
+    id: string;
+    slug: string;
+    nameEn: string;
+    nameAr: string;
+    farmerName: string;
+    isDemo: boolean;
+    /** The farmer's own photo of the farm, if he added one. */
+    coverPhotoId: string | null;
+  };
   /** True on a demo farm: customers' contact details are left off this desk. */
   contactsHidden: boolean;
   agents: { online: boolean; model: string; email: boolean };
@@ -146,6 +159,7 @@ export async function loadDesk(db: Db, farm: Farm): Promise<DeskState> {
       nameAr: farm.nameAr,
       farmerName: farm.farmerName,
       isDemo: farm.isDemo,
+      coverPhotoId: farm.coverPhotoId,
     },
     contactsHidden: hidden,
     agents: { online: agentsOnline(), model: modelId(), email: providerStatus().email },
@@ -224,6 +238,9 @@ export async function loadDesk(db: Db, farm: Farm): Promise<DeskState> {
       }),
     listings: listings.map((product) => ({
       id: product.id,
+      kind: product.kind,
+      variety: product.variety,
+      photoId: product.photoId,
       nameEn: product.nameEn,
       nameAr: product.nameAr,
       unitEn: product.unitEn,
