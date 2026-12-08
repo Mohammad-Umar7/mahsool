@@ -50,6 +50,7 @@ flowchart LR
 | Visit requests, one group per slot | on the farm page |
 | "Tell me when the next harvest is ready", with consent text stored and a one-tap unsubscribe | on the farm page |
 | The farmer's desk: one big microphone, the agents' steps shown live, yes/no cards, orders, messages to send | `/ar/voice/<private token>` |
+| The farmer's own photos: one tap on a listing, or on the farm, takes a photo with the phone or picks one. It is made smaller on the phone, its location data is removed, and the shop marks it "Farm photo" | "Shelf" on the farmer's desk |
 | Five agents with their own tools, a trace of every step, and guardrails in code | `src/lib/agents` |
 | A concierge on each farm page that answers visitors and suggests a basket or a visit | "Ask the host" |
 | A public agent room that shows what the agents did | `/en/ops` |
@@ -74,9 +75,15 @@ We would rather say this here than have you find it.
 - **Speech to text is the browser's**, not ours. The desk says so. It works in
   browsers that have it, such as Chrome and Safari; typing always works.
 - **The 3D farm is a stylised scene**, not a survey of a real farm. The page says so.
-- **The pictures are illustrations made with AI**, one per date variety or kind
+- **Most pictures are illustrations made with AI**, one per date variety or kind
   of product, not photos of a farm's own goods. Each page that shows them says
-  so. A farmer cannot add his own photos yet.
+  so. A farmer can put his own photo in place of any of them from his desk, and
+  those are marked "Farm photo". The demo farms have none: their desk link is
+  public, so a photo picked there is shown on that device only and is not stored.
+- **Nobody looks at a farmer's photo before it shows.** The code checks that the
+  file is a picture and removes what a phone hides in it (the GPS position
+  first of all); it does not judge what the picture is of. The desk link goes
+  only to farmers the team has met, and a farm keeps one photo per product.
 - **The evals have been run once.** On 6 December 2026 all ten scenarios in
   [`evals/run.ts`](evals/run.ts) passed on `claude-sonnet-5-5`
   ([`evals/results.json`](evals/results.json)). Ten scripted scenarios are a
@@ -123,7 +130,7 @@ Postgres (PGlite) in `./.data` and seeds the demo farms on first start.
 | Command | What it does |
 |---|---|
 | `npm run dev` | The app, on port 3000 |
-| `npm test` | 64 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk, the picture library |
+| `npm test` | 90 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk, the picture library, farmers' photos |
 | `npm run typecheck` / `npm run lint` | TypeScript strict, ESLint |
 | `npm run evals` | Ten scenarios against the real model, checked in the database. Needs a key and spends tokens |
 | `npm run db:seed` | Put the demo farms back as they were. Real farms are untouched |
@@ -140,7 +147,8 @@ Things to try:
 - **As the farmer of a demo farm:** open `/ar/voice/demo-voice-bayt-al-dabbas`
   (this demo link is public on purpose, so it shows no customer's phone or
   address) and say or type
-  `عندي أربعين كرتون خلاص، الكرتون بستين درهم`.
+  `عندي أربعين كرتون خلاص، الكرتون بستين درهم`. Under **Shelf**, add a photo to
+  a listing: on this open demo desk it is previewed on your device only.
 - **As the pilot team:** set `HOST_PASSCODE`, open `/en/host`, add a farm, and
   send the farmer his private link.
 
@@ -175,7 +183,8 @@ Stated plainly, as the hackathon rules ask:
 - **In the build:** most of the code in this repository was written with
   Claude Code, Anthropic's coding agent, working under the team's direction.
   The commits are made under a team member's git identity. The product and
-  farm pictures were made with ChatGPT's image generation.
+  farm illustrations were made with ChatGPT's image generation. A photo a
+  farmer adds is his own, and no AI changes it.
 - **Not AI:** the demo farms' text and numbers were written for the demo and are
   flagged as demo. No screenshot, review, order or farmer on this site is
   presented as real unless it is.
