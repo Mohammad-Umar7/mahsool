@@ -31,6 +31,10 @@ export const common = {
     chip: "Demo farm",
     long: "Demo data. Our first pilot farms from Liwa will replace it.",
   },
+  pictures: {
+    alt: "Illustration",
+    note: "Pictures are illustrations made with AI. They are not photos of these farms or of their goods.",
+  },
   footer: {
     line: "Built in the UAE for the family farms of Al Dhafra.",
     hackathon: "Tatweer Hackathon, Edition 2 · Community track",
