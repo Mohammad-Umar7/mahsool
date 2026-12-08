@@ -27,7 +27,8 @@ stall QR codes. It runs today with demo farms that are clearly marked as demo.
 - The farmer's voice desk with live steps and yes/no approvals.
 - Five agents with guardrails in code and a trace of every step; a public page that shows it.
 - A host page for the pilot: add a farm, farmer link, stall QR, real-order counts.
-- 64 automated tests. Ten eval scenarios run against the live model (Claude Sonnet 5.5): 10 of 10 passed on 6 Dec.
+- A farmer can add his own photo of a product or of the farm from his desk. It is made smaller on his phone and its location data is removed before it is stored.
+- 90 automated tests. Ten eval scenarios run against the live model (Claude Sonnet 5.5): 10 of 10 passed on 6 Dec.
 
 ## What is not done
 

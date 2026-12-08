@@ -83,7 +83,7 @@ so in its first line. No canned run is shown in place of a real one.
 
 ## Tests
 
-`npm test` runs 64 tests. The agent tests use a scripted model: a list of
+`npm test` runs 90 tests. The agent tests use a scripted model: a list of
 moves ("call this tool with this input", "say this") in place of the network.
 Everything else is real: the orchestrator, the runtime, the tools, the
 guardrails, the database. They check, among other things, that
