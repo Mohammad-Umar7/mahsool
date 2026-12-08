@@ -27,7 +27,8 @@ Host page               ──►  /api/host/*                          Postgres
 |---|---|
 | `src/app/[locale]/…` | Pages, Arabic and English under one route segment. Arabic is right-to-left throughout |
 | `src/app/api/…` | Route handlers. Thin: validate with Zod, call a query or the orchestrator, answer |
-| `src/lib/db` | Drizzle schema (18 tables), migrations carried inside the bundle, queries, demo seed |
+| `src/lib/db` | Drizzle schema (19 tables), migrations carried inside the bundle, queries, demo seed |
+| `src/lib/photos` | Farmers' own photos: the check that cleans a JPEG, storage, the upload and public routes' shared code |
 | `src/lib/agents` | Runtime, orchestrator, the five agent specs, tools, guardrails, approvals, outbox, trace |
 | `src/lib/domain` | What is true about Liwa and dates regardless of software: villages, varieties, privacy rules |
 | `src/three` | The walkable farm: engine, terrain, palms, structures, sky, sound |
@@ -45,7 +46,7 @@ use, because serverless hosts do not reliably ship loose `.sql` files.
 
 Tables, in four groups:
 
-- **The shop:** `farms`, `products`, `harvest_updates`, `guides`
+- **The shop:** `farms`, `products`, `photos`, `harvest_updates`, `guides`
 - **People and what they did:** `customers`, `follows`, `orders`, `order_items`, `order_events`, `visits`
 - **The farmer's side:** `farmer_messages`, `farm_memory`, `approvals`, `outbox`
 - **The agents:** `events`, `agent_runs`, `agent_steps`, `concierge_threads`
@@ -125,6 +126,47 @@ step while the run is in flight, then a final line with the reply and any
 questions. The browser's Web Speech API turns speech into text and reads the
 reply aloud; the page says that the browser does this, not Mahsool. One run per
 farm at a time.
+
+## Farmers' photos
+
+The shop starts with an illustration for every product. From the **Shelf** tab
+of his desk a farmer can put his own photo on a product, or on the farm's
+card. It is optional, and it is one tap: the phone offers its camera or its gallery.
+
+1. **In the browser** the photo is drawn again on a canvas, at most 1280 pixels
+   on its longest side, and saved as a JPEG of a few hundred kilobytes
+   ([`shrink-photo.ts`](../src/components/voice/shrink-photo.ts)). A farmer in
+   the dunes is on mobile data; a camera original is several megabytes.
+2. **On the server** the upload is read with a hard limit of 900 KB, then
+   [`cleanJpeg`](../src/lib/photos/jpeg.ts) walks the file's structure. It
+   accepts only the kinds of JPEG every browser draws, between 160 and 2560
+   pixels a side, and it rebuilds the file without EXIF (where a phone writes the GPS
+   position), comments, colour profiles, thumbnails, or anything after the end
+   of the image. The picture's own data is copied byte for byte, so the
+   pixels do not change.
+3. **In the database** the cleaned picture is one row in `photos`, as base64
+   text, and the product (or the farm) points at it. A new photo is a new row
+   with a new id and the old row is deleted in the same transaction, so a farm
+   holds at most one photo per product and one of itself. For a pilot that is
+   a few megabytes in the one database we already back up. When it stops being
+   small, only [`store.ts`](../src/lib/photos/store.ts) has to change.
+4. **To the visitor** it is served from `/api/photos/<id>` as `image/jpeg` with
+   `nosniff` and a content security policy that lets nothing in it run. The id
+   is random and the row never changes, so browsers keep it for a year.
+
+Who may add one: whoever holds the farm's desk link, as for everything else on
+the desk, and only for that farm's own products. The demo farms' links are
+public, so a demo farm stores nothing: the server refuses before it reads the
+file, and the desk shows the photo on that device only and says so. The pilot
+team, signed in on the host page, is the one exception, for showing the feature.
+
+What the code does not do: look at the picture. It knows the file is a clean
+JPEG, not what it is a photo of. Nobody reviews it before it shows.
+
+A shop card picks its picture in [`pictures.ts`](../src/lib/domain/pictures.ts):
+the farmer's own photo first, then a demo farm's scene, then an illustration.
+A photo carries a "Farm photo" label, and the note under the pictures changes
+with it, so the page never calls a real photo an illustration or the reverse.
 
 ## The 3D farm
 
