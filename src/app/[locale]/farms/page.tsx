@@ -38,13 +38,18 @@ export default async function FarmsPage({ params }: { params: Params }) {
       ) : (
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {farms.map((farm, index) => (
-            <Reveal key={farm.id} delay={index * 0.08}>
+            <Reveal key={farm.id} delay={index * 0.08} className="h-full">
               <FarmCard farm={farm} locale={locale} t={t} />
             </Reveal>
           ))}
         </div>
       )}
-      {farms.some((farm) => farm.isDemo) ? <p className="mt-8 text-sm text-mute">{t.common.demo.long}</p> : null}
+      {farms.length > 0 ? (
+        <p className="mt-8 text-sm text-mute">
+          {farms.some((farm) => farm.isDemo) ? `${t.common.demo.long} ` : null}
+          {t.common.pictures.note}
+        </p>
+      ) : null}
     </div>
   );
 }

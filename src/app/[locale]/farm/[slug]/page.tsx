@@ -172,7 +172,7 @@ export default async function FarmPage({ params, searchParams }: { params: Param
               {groups.length > 1 ? <h3 className="mb-6 font-display text-xl font-semibold">{t.shop.kinds[group.kind]}</h3> : null}
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map((product, index) => (
-                  <Reveal key={product.id} delay={Math.min(index, 5) * 0.06}>
+                  <Reveal key={product.id} delay={Math.min(index, 5) * 0.06} className="h-full">
                     <ProductCard product={product} farm={shopFarm} />
                   </Reveal>
                 ))}
@@ -180,6 +180,7 @@ export default async function FarmPage({ params, searchParams }: { params: Param
             </div>
           ))
         )}
+        {groups.length > 0 ? <p className="mt-10 text-sm text-mute">{t.common.pictures.note}</p> : null}
       </section>
 
       {/* The family ---------------------------------------------------------- */}

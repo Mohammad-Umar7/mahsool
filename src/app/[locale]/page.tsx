@@ -165,12 +165,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
             <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {shown.map((farm, index) => (
-                <Reveal key={farm.id} delay={index * 0.1}>
+                <Reveal key={farm.id} delay={index * 0.1} className="h-full">
                   <FarmCard farm={farm} locale={locale} t={t} />
                 </Reveal>
               ))}
             </div>
-            {shown.some((farm) => farm.isDemo) ? <p className="mt-8 text-sm text-mute">{t.common.demo.long}</p> : null}
+            <p className="mt-8 text-sm text-mute">
+              {shown.some((farm) => farm.isDemo) ? `${t.common.demo.long} ` : null}
+              {t.common.pictures.note}
+            </p>
           </div>
         </section>
       ) : null}
