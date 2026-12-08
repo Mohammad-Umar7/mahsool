@@ -85,6 +85,7 @@ export default async function FarmPage({ params, searchParams }: { params: Param
           priceFils: product.priceFils,
           stock: product.stock,
           byAgent: product.updatedBy.startsWith("run_"),
+          photoId: product.photoId,
         }),
       ),
   })).filter((group) => group.items.length > 0);
@@ -180,7 +181,11 @@ export default async function FarmPage({ params, searchParams }: { params: Param
             </div>
           ))
         )}
-        {groups.length > 0 ? <p className="mt-10 text-sm text-mute">{t.common.pictures.note}</p> : null}
+        {groups.length > 0 ? (
+          <p className="mt-10 text-sm text-mute">
+            {products.some((product) => product.photoId) ? t.common.pictures.noteMixed : t.common.pictures.note}
+          </p>
+        ) : null}
       </section>
 
       {/* The family ---------------------------------------------------------- */}

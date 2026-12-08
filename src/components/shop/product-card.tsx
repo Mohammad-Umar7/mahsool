@@ -1,14 +1,15 @@
 "use client";
 
-import { Check, Plus } from "lucide-react";
+import { Camera, Check, Plus } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
 import { Chip } from "@/components/ui/chip";
 import { useCart, useCartHydrated } from "@/lib/cart/store";
 import { STAGE_LABELS, type DateStage } from "@/lib/domain/dates";
 import { fill, pick } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
-import { productPictureKey } from "@/lib/domain/pictures";
+import { productPicture } from "@/lib/domain/pictures";
 import { formatAed } from "@/lib/utils/money";
+import { FarmPhoto } from "./farm-photo";
 import { Picture } from "./picture";
 import { ProductArt } from "./product-art";
 
@@ -26,6 +27,8 @@ export type ShopProduct = {
   priceFils: number;
   stock: number;
   byAgent: boolean;
+  /** The farmer's own photo of it, when he added one. */
+  photoId: string | null;
 };
 
 export type ShopFarm = { id: string; slug: string; nameEn: string; nameAr: string; deliveryFils: number; isDemo: boolean };
@@ -40,7 +43,8 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
   const soldOut = product.stock <= 0;
   const full = qty >= product.stock;
   const name = pick(locale, product.nameEn, product.nameAr);
-  const picture = productPictureKey(product);
+  const picture = productPicture(product);
+  const sizes = "(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw";
   const pictureClass = cn(
     "transition-transform duration-700 ease-out group-hover:scale-[1.04]",
     soldOut ? "opacity-50 grayscale" : "",
@@ -51,12 +55,11 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
       <div className="relative aspect-[4/3] overflow-hidden">
         {picture ? (
           <>
-            <Picture
-              pictureKey={picture}
-              alt={`${t.common.pictures.alt}: ${name}`}
-              sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw"
-              className={pictureClass}
-            />
+            {picture.type === "photo" ? (
+              <FarmPhoto photoId={picture.photoId} alt={`${t.common.pictures.photoAlt}: ${name}`} sizes={sizes} className={pictureClass} />
+            ) : (
+              <Picture pictureKey={picture.key} alt={`${t.common.pictures.alt}: ${name}`} sizes={sizes} className={pictureClass} />
+            )}
             {/* Keeps the chips readable on a bright picture. */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" />
           </>
@@ -67,6 +70,13 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
           {product.stage ? <Chip tone="dark">{pick(locale, STAGE_LABELS[product.stage].en, STAGE_LABELS[product.stage].ar)}</Chip> : null}
           {!soldOut && product.stock <= 8 ? <Chip tone="sun">{fill(copy.left, { n: product.stock })}</Chip> : null}
         </div>
+        {picture?.type === "photo" ? (
+          // Says which pictures are the farm's own, so the rest can honestly be called illustrations.
+          <Chip tone="glass" className="absolute bottom-3 start-3 !bg-ink/50">
+            <Camera aria-hidden="true" className="h-3 w-3" />
+            {t.common.pictures.farmPhoto}
+          </Chip>
+        ) : null}
       </div>
 
       <div className="flex flex-1 flex-col p-5">
