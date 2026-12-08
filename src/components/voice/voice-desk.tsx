@@ -146,7 +146,14 @@ export function VoiceDesk({ token, initial }: { token: string; initial: DeskStat
     ) : panel === "outbox" ? (
       <OutboxPanel messages={state.outbox} emailConnected={state.agents.email} onSent={desk.markSent} />
     ) : (
-      <ShelfPanel listings={state.listings} followers={state.followers} />
+      <ShelfPanel
+        listings={state.listings}
+        followers={state.followers}
+        farmName={farmName}
+        coverPhotoId={state.farm.coverPhotoId}
+        onAddPhoto={desk.addPhoto}
+        onRemovePhoto={desk.removePhoto}
+      />
     );
 
   return (
