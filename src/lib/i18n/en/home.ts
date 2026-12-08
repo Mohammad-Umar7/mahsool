@@ -71,7 +71,7 @@ export const home = {
     cta: "See all farms",
   },
   closing: {
-    title: "A farmer talks. A family keeps selling.",
+    title: "A farmer talks. A\u00a0family keeps selling.",
     body: "That is the whole product.",
     cta: "Walk a farm",
     desk: "Open the demo farmer's desk",

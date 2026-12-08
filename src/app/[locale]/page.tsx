@@ -185,7 +185,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       >
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-oasis-950/35" />
         <div className="shell text-center">
-          <h2 className="display-xl mx-auto max-w-[16ch]">
+          <h2 className="display-xl mx-auto max-w-[18ch]">
             <RevealWords text={copy.closing.title} />
           </h2>
           <Reveal delay={0.5}>
