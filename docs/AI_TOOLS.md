@@ -21,6 +21,13 @@ Without an API key the agents are offline and every screen says so.
 | Tool | Used for |
 |---|---|
 | **Claude Code** (Anthropic's coding agent, running Claude Fable 5.2) | Most of the code, tests and documents in this repository, written under the team's direction; also checking pages in a browser and searching the web for the existing-solutions note |
+| **ChatGPT's image generation** (OpenAI) | The 18 pictures in [`src/assets/pictures`](../src/assets/pictures): one for each date variety or kind of product, and three scenes for the demo farms. Made on 8 December 2026 from descriptions we wrote, then resized to 1200 by 800 WebP |
+
+The pictures are illustrations. None is a photo of a real farm or of a farm's
+own goods, and every page that shows them says so. A real farm is never given
+an invented view of its land: only the demo farms have scenes, and a real
+farm's card shows an illustration of what it sells
+([`src/lib/domain/pictures.ts`](../src/lib/domain/pictures.ts)).
 
 The team chose the problem, the track, the idea and its limits, and directs
 the work. The commits are made under a team member's git identity; this file
@@ -28,9 +35,9 @@ and the README are where the AI's part is declared.
 
 ## Not made by AI
 
-- **Pictures and 3D:** there are no image, texture or model files in the
-  repository. The farm scene, its textures and the product pictures are drawn
-  by code at run time.
+- **The 3D farm:** there are no texture or model files in the repository. The
+  scene and its textures are drawn by code at run time. So is the picture a
+  product gets when no illustration fits it.
 - **The demo farms:** their names, stories and numbers were written for the
   demonstration and are flagged as demo in the database and on screen. They are
   not presented as real farms.
