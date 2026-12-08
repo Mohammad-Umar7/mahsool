@@ -5,8 +5,29 @@ import type { DeskState } from "@/lib/agents/desk";
 import type { LiveStep } from "@/lib/agents/types";
 import type { AgentKey, OrderStatus } from "@/lib/db/schema";
 import { postJson } from "@/lib/http/post";
+import type { PhotoTarget } from "@/lib/photos/store";
+import { shrinkPhoto } from "./shrink-photo";
 
 export type DeskError = "busy" | "rate" | "generic";
+
+export type PhotoProblem = "not_image" | "too_large" | "dimensions" | "rate" | "generic";
+
+/**
+ * What happened to a photo the farmer picked. On the public demo desk nothing
+ * is stored, so the answer is a preview that lives only in this browser.
+ */
+export type PhotoOutcome =
+  | { status: "saved" }
+  | { status: "demo"; preview: string }
+  | { status: "error"; error: PhotoProblem };
+
+function photoProblem(status: number, error: string | undefined): PhotoProblem {
+  if (status === 429) return "rate";
+  if (error === "too_large" || status === 413) return "too_large";
+  if (error === "dimensions") return "dimensions";
+  if (error === "not_jpeg" || error === "broken") return "not_image";
+  return "generic";
+}
 
 type DoneLine = {
   type: "done";
@@ -138,7 +159,70 @@ export function useDesk(token: string, initial: DeskState) {
     [token, refresh],
   );
 
-  return { state, live, last, saying, error, clearError: () => setError(null), say, decide, moveOrder, markSent, refresh };
+  const photoPath = useCallback(
+    (target: PhotoTarget) =>
+      target.kind === "cover" ? `/api/voice/${token}/cover` : `/api/voice/${token}/products/${target.productId}/photo`,
+    [token],
+  );
+
+  /** Shrink the photo on this device, then send it. */
+  const addPhoto = useCallback(
+    async (target: PhotoTarget, file: Blob): Promise<PhotoOutcome> => {
+      let small: Blob;
+      try {
+        small = await shrinkPhoto(file);
+      } catch {
+        return { status: "error", error: "not_image" };
+      }
+      try {
+        const response = await fetch(photoPath(target), {
+          method: "PUT",
+          headers: { "content-type": "image/jpeg" },
+          body: small,
+        });
+        const data = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+        if (response.ok && data?.ok) {
+          await refresh();
+          return { status: "saved" };
+        }
+        if (data?.error === "demo") return { status: "demo", preview: URL.createObjectURL(small) };
+        return { status: "error", error: photoProblem(response.status, data?.error) };
+      } catch {
+        return { status: "error", error: "generic" };
+      }
+    },
+    [photoPath, refresh],
+  );
+
+  const removePhoto = useCallback(
+    async (target: PhotoTarget): Promise<boolean> => {
+      try {
+        const response = await fetch(photoPath(target), { method: "DELETE" });
+        const data = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+        await refresh();
+        return response.ok && data?.ok === true;
+      } catch {
+        return false;
+      }
+    },
+    [photoPath, refresh],
+  );
+
+  return {
+    state,
+    live,
+    last,
+    saying,
+    error,
+    clearError: () => setError(null),
+    say,
+    decide,
+    moveOrder,
+    markSent,
+    addPhoto,
+    removePhoto,
+    refresh,
+  };
 }
 
 export type Desk = ReturnType<typeof useDesk>;
