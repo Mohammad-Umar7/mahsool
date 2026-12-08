@@ -29,8 +29,9 @@ function shade(hex: string, amount: number): string {
 }
 
 /**
- * A drawn picture of the product. There are no stock photos here on purpose:
- * a photo that is not of this farm's dates would be a small lie.
+ * A drawn picture of the product, used when the picture library has nothing
+ * that fits (see `productPictureKey`). It is plainly a drawing, so it can stand
+ * in for anything a farm lists without claiming to show it.
  */
 export function ProductArt({
   id,

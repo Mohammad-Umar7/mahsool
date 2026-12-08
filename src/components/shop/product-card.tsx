@@ -7,7 +7,9 @@ import { useCart, useCartHydrated } from "@/lib/cart/store";
 import { STAGE_LABELS, type DateStage } from "@/lib/domain/dates";
 import { fill, pick } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
+import { productPictureKey } from "@/lib/domain/pictures";
 import { formatAed } from "@/lib/utils/money";
+import { Picture } from "./picture";
 import { ProductArt } from "./product-art";
 
 export type ShopProduct = {
@@ -37,19 +39,30 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
   const qty = hydrated ? inCart : 0;
   const soldOut = product.stock <= 0;
   const full = qty >= product.stock;
+  const name = pick(locale, product.nameEn, product.nameAr);
+  const picture = productPictureKey(product);
+  const pictureClass = cn(
+    "transition-transform duration-700 ease-out group-hover:scale-[1.04]",
+    soldOut ? "opacity-50 grayscale" : "",
+  );
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-[transform,box-shadow] duration-500 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative aspect-[4/3] overflow-hidden">
-        <ProductArt
-          id={product.id}
-          kind={product.kind}
-          variety={product.variety}
-          className={cn(
-            "h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]",
-            soldOut ? "opacity-50 grayscale" : "",
-          )}
-        />
+        {picture ? (
+          <>
+            <Picture
+              pictureKey={picture}
+              alt={`${t.common.pictures.alt}: ${name}`}
+              sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+              className={pictureClass}
+            />
+            {/* Keeps the chips readable on a bright picture. */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/30 to-transparent" />
+          </>
+        ) : (
+          <ProductArt id={product.id} kind={product.kind} variety={product.variety} className={cn("h-full w-full", pictureClass)} />
+        )}
         <div className="absolute inset-x-3 top-3 flex flex-wrap gap-2">
           {product.stage ? <Chip tone="dark">{pick(locale, STAGE_LABELS[product.stage].en, STAGE_LABELS[product.stage].ar)}</Chip> : null}
           {!soldOut && product.stock <= 8 ? <Chip tone="sun">{fill(copy.left, { n: product.stock })}</Chip> : null}
@@ -57,7 +70,7 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-xl font-semibold leading-snug">{pick(locale, product.nameEn, product.nameAr)}</h3>
+        <h3 className="font-display text-xl font-semibold leading-snug">{name}</h3>
         <p className="mt-1.5 line-clamp-2 min-h-[2.75rem] text-sm leading-relaxed text-mute">
           {pick(locale, product.descriptionEn, product.descriptionAr)}
         </p>
@@ -88,7 +101,7 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
                 maxQty: product.stock,
               })
             }
-            aria-label={`${copy.add}: ${pick(locale, product.nameEn, product.nameAr)}`}
+            aria-label={`${copy.add}: ${name}`}
             className={cn(
               "inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium transition active:scale-[0.97]",
               soldOut
