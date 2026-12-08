@@ -105,7 +105,7 @@ export function VoiceDesk({ token, initial }: { token: string; initial: DeskStat
           if (key !== "talk") setPanel(key);
         }}
         className={cn(
-          "relative flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[0.92rem] font-medium transition",
+          "relative flex h-10 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-2 text-[0.92rem] font-medium transition",
           active ? "bg-ink text-paper" : "text-ink-2 hover:bg-ink/[0.06]",
         )}
       >
