@@ -102,3 +102,50 @@ const DEMO_COVERS: Record<string, PictureKey> = {
 export function farmCoverKey(farm: { slug: string; isDemo: boolean }): PictureKey | null {
   return farm.isDemo ? (DEMO_COVERS[farm.slug] ?? null) : null;
 }
+
+/* -------------------------------------------------------------------------- */
+/* A farmer's own photo comes first                                            */
+/* -------------------------------------------------------------------------- */
+
+/** What a card shows: the farmer's own photo, an illustration from the library, or nothing from either. */
+export type CardPicture = { type: "photo"; photoId: string } | { type: "illustration"; key: PictureKey };
+
+/** A product's picture. The farmer's own photo always wins over an illustration. */
+export function productPicture(product: Pictured & { photoId?: string | null }): CardPicture | null {
+  if (product.photoId) return { type: "photo", photoId: product.photoId };
+  const key = productPictureKey(product);
+  return key ? { type: "illustration", key } : null;
+}
+
+export type PicturedFarm = {
+  slug: string;
+  isDemo: boolean;
+  coverPhotoId?: string | null;
+  topProducts: Array<Pictured & { photoId?: string | null }>;
+};
+
+/** The product a farm's card leads with when the farm has no picture of its own: dates first. */
+export function leadProduct<T extends { kind: Pictured["kind"] }>(items: T[]): T | undefined {
+  return items.find((product) => product.kind === "dates") ?? items[0];
+}
+
+/**
+ * A farm card's picture, best first: the farmer's photo of the farm, a demo
+ * farm's scene, the farmer's photo of something he sells, and last an
+ * illustration of what he sells.
+ */
+export function farmCardPicture(farm: PicturedFarm): CardPicture | null {
+  if (farm.coverPhotoId) return { type: "photo", photoId: farm.coverPhotoId };
+  const scene = farmCoverKey(farm);
+  if (scene) return { type: "illustration", key: scene };
+  const photographed = farm.topProducts.find((product) => product.photoId);
+  if (photographed?.photoId) return { type: "photo", photoId: photographed.photoId };
+  const lead = leadProduct(farm.topProducts);
+  const key = lead ? productPictureKey(lead) : null;
+  return key ? { type: "illustration", key } : null;
+}
+
+/** True when a page shows at least one photo a farmer took, so its note must not call every picture an illustration. */
+export function showsFarmPhoto(pictures: Array<CardPicture | null>): boolean {
+  return pictures.some((picture) => picture?.type === "photo");
+}
