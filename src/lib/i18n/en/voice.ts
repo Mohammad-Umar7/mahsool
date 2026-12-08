@@ -140,7 +140,6 @@ export const voice = {
       cover: "Photo of the farm",
       coverHint: "Shown on your farm's card, where visitors choose a farm.",
       hint: "Take one with the phone or pick one you have. It is made smaller, and its location data is removed, before it is saved.",
-      yours: "Your photo",
       notSaved: "Not saved",
       demo: "This demo desk is open to everyone, so the photo stays on this device and is not put on the shop. On a real farm's desk it goes on the shop.",
       errors: {

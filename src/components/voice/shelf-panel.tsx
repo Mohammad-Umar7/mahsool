@@ -164,23 +164,25 @@ export function ShelfPanel({
                       Boolean(listing.photoId) && !previews[listing.id],
                     )
                   }
-                  aside={
-                    <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-3">
-                      <span className="whitespace-nowrap font-display text-lg font-semibold">{formatAed(listing.priceFils, locale)}</span>
-                      <Chip tone={TONE[listing.status]} dot>
-                        {copy.status[listing.status]}
-                      </Chip>
-                    </div>
-                  }
                 >
-                  <p className="flex items-center gap-2 font-display text-[1.05rem] font-medium text-ink">
-                    <span className="truncate">{name}</span>
-                    {listing.byAgent ? <Sparkles aria-label={copy.byAgent} className="h-4 w-4 shrink-0 text-sun-600" /> : null}
-                  </p>
-                  <p className="mt-0.5 text-sm text-mute">
-                    {pick(locale, listing.unitEn, listing.unitAr)} ·{" "}
-                    {listing.stock > 0 ? fill(copy.stock, { n: listing.stock }) : copy.soldOut}
-                  </p>
+                  {/* Name and price on one line, stock and status on the next: it holds on the narrowest phone. */}
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="flex min-w-0 items-center gap-2 font-display text-[1.05rem] font-medium text-ink">
+                      <span className="truncate">{name}</span>
+                      {listing.byAgent ? <Sparkles aria-label={copy.byAgent} className="h-4 w-4 shrink-0 text-sun-600" /> : null}
+                    </p>
+                    <span className="shrink-0 whitespace-nowrap font-display text-lg font-semibold">{formatAed(listing.priceFils, locale)}</span>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between gap-3">
+                    {/* What is left comes first: on a narrow phone the end of this line is cut, and the count must not be. */}
+                    <p className="min-w-0 truncate text-sm text-mute">
+                      {listing.stock > 0 ? fill(copy.stock, { n: listing.stock }) : copy.soldOut} ·{" "}
+                      {pick(locale, listing.unitEn, listing.unitAr)}
+                    </p>
+                    <Chip tone={TONE[listing.status]} dot className="shrink-0">
+                      {copy.status[listing.status]}
+                    </Chip>
+                  </div>
                 </PhotoRow>
               </li>
             );
@@ -208,7 +210,6 @@ function PhotoRow({
   locked,
   wide = false,
   fallback,
-  aside,
   className,
   children,
   onPick,
@@ -224,7 +225,6 @@ function PhotoRow({
   locked: boolean;
   wide?: boolean;
   fallback: ReactNode;
-  aside?: ReactNode;
   className?: string;
   children: ReactNode;
   onPick: (file: Blob) => void;
@@ -295,11 +295,9 @@ function PhotoRow({
               {copy.remove}
             </button>
           ) : null}
-          {preview ? <span className="text-xs text-dune-700">{copy.notSaved}</span> : has ? <span className="text-xs text-mute">{copy.yours}</span> : null}
+          {preview ? <span className="text-xs font-medium text-dune-700">{copy.notSaved}</span> : null}
         </div>
       </div>
-
-      {aside}
     </div>
   );
 }
