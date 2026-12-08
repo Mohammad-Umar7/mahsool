@@ -74,6 +74,9 @@ We would rather say this here than have you find it.
 - **Speech to text is the browser's**, not ours. The desk says so. It works in
   browsers that have it, such as Chrome and Safari; typing always works.
 - **The 3D farm is a stylised scene**, not a survey of a real farm. The page says so.
+- **The pictures are illustrations made with AI**, one per date variety or kind
+  of product, not photos of a farm's own goods. Each page that shows them says
+  so. A farmer cannot add his own photos yet.
 - **The evals have been run once.** On 6 December 2026 all ten scenarios in
   [`evals/run.ts`](evals/run.ts) passed on `claude-sonnet-5-5`
   ([`evals/results.json`](evals/results.json)). Ten scripted scenarios are a
@@ -120,7 +123,7 @@ Postgres (PGlite) in `./.data` and seeds the demo farms on first start.
 | Command | What it does |
 |---|---|
 | `npm run dev` | The app, on port 3000 |
-| `npm test` | 56 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk |
+| `npm test` | 64 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk, the picture library |
 | `npm run typecheck` / `npm run lint` | TypeScript strict, ESLint |
 | `npm run evals` | Ten scenarios against the real model, checked in the database. Needs a key and spends tokens |
 | `npm run db:seed` | Put the demo farms back as they were. Real farms are untouched |
@@ -171,7 +174,8 @@ Stated plainly, as the hackathon rules ask:
 - **In the product:** the agents run on Anthropic's Claude through the Claude API.
 - **In the build:** most of the code in this repository was written with
   Claude Code, Anthropic's coding agent, working under the team's direction.
-  The commits are made under a team member's git identity.
+  The commits are made under a team member's git identity. The product and
+  farm pictures were made with ChatGPT's image generation.
 - **Not AI:** the demo farms' text and numbers were written for the demo and are
   flagged as demo. No screenshot, review, order or farmer on this site is
   presented as real unless it is.
