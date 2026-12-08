@@ -75,5 +75,17 @@ export const migrations: EmbeddedMigration[] = [
       "CREATE UNIQUE INDEX \"visits_code_idx\" ON \"visits\" USING btree (\"code\");",
       "CREATE INDEX \"visits_farm_idx\" ON \"visits\" USING btree (\"farm_id\");"
     ]
+  },
+  {
+    "tag": "0001_messy_energizer",
+    "statements": [
+      "CREATE TABLE \"photos\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"farm_id\" text NOT NULL,\n\t\"mime\" text DEFAULT 'image/jpeg' NOT NULL,\n\t\"width\" integer NOT NULL,\n\t\"height\" integer NOT NULL,\n\t\"bytes\" integer NOT NULL,\n\t\"data\" text NOT NULL,\n\t\"created_at\" timestamp with time zone DEFAULT now() NOT NULL\n);",
+      "ALTER TABLE \"farms\" ADD COLUMN \"cover_photo_id\" text;",
+      "ALTER TABLE \"products\" ADD COLUMN \"photo_id\" text;",
+      "ALTER TABLE \"photos\" ADD CONSTRAINT \"photos_farm_id_farms_id_fk\" FOREIGN KEY (\"farm_id\") REFERENCES \"public\".\"farms\"(\"id\") ON DELETE cascade ON UPDATE no action;",
+      "CREATE INDEX \"photos_farm_idx\" ON \"photos\" USING btree (\"farm_id\");",
+      "ALTER TABLE \"farms\" ADD CONSTRAINT \"farms_cover_photo_id_photos_id_fk\" FOREIGN KEY (\"cover_photo_id\") REFERENCES \"public\".\"photos\"(\"id\") ON DELETE set null ON UPDATE no action;",
+      "ALTER TABLE \"products\" ADD CONSTRAINT \"products_photo_id_photos_id_fk\" FOREIGN KEY (\"photo_id\") REFERENCES \"public\".\"photos\"(\"id\") ON DELETE set null ON UPDATE no action;"
+    ]
   }
 ];
