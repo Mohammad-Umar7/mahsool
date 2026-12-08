@@ -29,12 +29,20 @@ an invented view of its land: only the demo farms have scenes, and a real
 farm's card shows an illustration of what it sells
 ([`src/lib/domain/pictures.ts`](../src/lib/domain/pictures.ts)).
 
+A farmer can replace any illustration with his own photo from his desk. His
+photo is marked "Farm photo" on the shop, so a visitor can always tell the two
+apart, and the note under the pictures changes to say which is which.
+
 The team chose the problem, the track, the idea and its limits, and directs
 the work. The commits are made under a team member's git identity; this file
 and the README are where the AI's part is declared.
 
 ## Not made by AI
 
+- **Farmers' photos:** a photo added from the desk is the farmer's own. No model
+  sees it or changes it. Plain code makes it smaller in his browser and removes
+  the data a phone hides in the file
+  ([`src/lib/photos/jpeg.ts`](../src/lib/photos/jpeg.ts)).
 - **The 3D farm:** there are no texture or model files in the repository. The
   scene and its textures are drawn by code at run time. So is the picture a
   product gets when no illustration fits it.
