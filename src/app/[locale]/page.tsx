@@ -10,6 +10,7 @@ import { Reveal, RevealWords } from "@/components/ui/reveal";
 import { getDb } from "@/lib/db/client";
 import { listFarms } from "@/lib/db/queries/farms";
 import { demoDeskPath } from "@/lib/domain/demo";
+import { farmCardPicture, showsFarmPhoto } from "@/lib/domain/pictures";
 import { getDictionary, pick, resolveLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
@@ -172,7 +173,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
             <p className="mt-8 text-sm text-mute">
               {shown.some((farm) => farm.isDemo) ? `${t.common.demo.long} ` : null}
-              {t.common.pictures.note}
+              {showsFarmPhoto(shown.map(farmCardPicture)) ? t.common.pictures.noteMixed : t.common.pictures.note}
             </p>
           </div>
         </section>

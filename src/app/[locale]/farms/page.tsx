@@ -4,6 +4,7 @@ import { LiwaMap } from "@/components/shop/liwa-map";
 import { Reveal } from "@/components/ui/reveal";
 import { getDb } from "@/lib/db/client";
 import { listFarms } from "@/lib/db/queries/farms";
+import { farmCardPicture, showsFarmPhoto } from "@/lib/domain/pictures";
 import { getDictionary, resolveLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +48,7 @@ export default async function FarmsPage({ params }: { params: Params }) {
       {farms.length > 0 ? (
         <p className="mt-8 text-sm text-mute">
           {farms.some((farm) => farm.isDemo) ? `${t.common.demo.long} ` : null}
-          {t.common.pictures.note}
+          {showsFarmPhoto(farms.map(farmCardPicture)) ? t.common.pictures.noteMixed : t.common.pictures.note}
         </p>
       ) : null}
     </div>
