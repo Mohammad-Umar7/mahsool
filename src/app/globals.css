@@ -98,6 +98,13 @@
 
 @layer base {
   html {
+    /*
+     * Every size on the site is in rem, so this one number scales all of it.
+     * Up to a 1536px-wide window it is the reader's own default (16px unless
+     * they changed it). Past that it grows with the window, so a 2560px screen
+     * gets a page that fills it, not a small column in an empty one.
+     */
+    font-size: clamp(1rem, 0.484rem + 0.537vw, 1.375rem);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
