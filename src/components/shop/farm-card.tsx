@@ -1,21 +1,23 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Camera } from "lucide-react";
 import { Chip } from "@/components/ui/chip";
 import type { FarmCard as FarmCardData } from "@/lib/db/queries/farms";
 import { getVillage } from "@/lib/domain/liwa";
-import { farmCoverKey, productPictureKey } from "@/lib/domain/pictures";
+import { farmCardPicture, leadProduct } from "@/lib/domain/pictures";
 import { fill, pick, type Dictionary, type Locale } from "@/lib/i18n";
 import { formatAed } from "@/lib/utils/money";
+import { FarmPhoto } from "./farm-photo";
 import { Picture } from "./picture";
 import { ProductArt } from "./product-art";
 
 export function FarmCard({ farm, locale, t }: { farm: FarmCardData; locale: Locale; t: Dictionary }) {
   const copy = t.shop.farms;
   const village = getVillage(farm.village);
-  const lead = farm.topProducts.find((product) => product.kind === "dates") ?? farm.topProducts[0];
+  const lead = leadProduct(farm.topProducts);
   const farmName = pick(locale, farm.nameEn, farm.nameAr);
-  // A demo farm has a scene of its own; any other farm shows its leading product.
-  const cover = farmCoverKey(farm) ?? (lead ? productPictureKey(lead) : null);
+  // The farmer's own photo first. A demo farm has a scene; any other farm shows what it sells.
+  const cover = farmCardPicture(farm);
+  const sizes = "(min-width: 1024px) 28vw, (min-width: 768px) 50vw, 100vw";
   const zoom = "transition-transform duration-700 ease-out group-hover:scale-[1.05]";
   return (
     <Link
@@ -25,12 +27,11 @@ export function FarmCard({ farm, locale, t }: { farm: FarmCardData; locale: Loca
       <div className="relative aspect-[16/10] overflow-hidden">
         {cover ? (
           <>
-            <Picture
-              pictureKey={cover}
-              alt={`${t.common.pictures.alt}: ${farmName}`}
-              sizes="(min-width: 1024px) 28vw, (min-width: 768px) 50vw, 100vw"
-              className={zoom}
-            />
+            {cover.type === "photo" ? (
+              <FarmPhoto photoId={cover.photoId} alt={`${t.common.pictures.photoAlt}: ${farmName}`} sizes={sizes} className={zoom} />
+            ) : (
+              <Picture pictureKey={cover.key} alt={`${t.common.pictures.alt}: ${farmName}`} sizes={sizes} className={zoom} />
+            )}
             {/* Keeps the chips readable on a bright picture. */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent" />
           </>
@@ -43,6 +44,12 @@ export function FarmCard({ farm, locale, t }: { farm: FarmCardData; locale: Loca
           <Chip tone="dark">{village ? pick(locale, village.nameEn, village.nameAr) : farm.village}</Chip>
           {farm.isDemo ? <Chip tone="glass" className="!bg-ink/40">{t.common.demo.chip}</Chip> : null}
         </div>
+        {cover?.type === "photo" ? (
+          <Chip tone="glass" className="absolute bottom-3 start-3 !bg-ink/50">
+            <Camera aria-hidden="true" className="h-3 w-3" />
+            {t.common.pictures.farmPhoto}
+          </Chip>
+        ) : null}
       </div>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex items-start justify-between gap-3">
