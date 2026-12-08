@@ -54,7 +54,7 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
             <Picture
               pictureKey={picture}
               alt={`${t.common.pictures.alt}: ${name}`}
-              sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 28vw, (min-width: 640px) 50vw, 100vw"
               className={pictureClass}
             />
             {/* Keeps the chips readable on a bright picture. */}

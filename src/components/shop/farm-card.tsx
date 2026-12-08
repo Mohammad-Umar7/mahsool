@@ -28,7 +28,7 @@ export function FarmCard({ farm, locale, t }: { farm: FarmCardData; locale: Loca
             <Picture
               pictureKey={cover}
               alt={`${t.common.pictures.alt}: ${farmName}`}
-              sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 28vw, (min-width: 768px) 50vw, 100vw"
               className={zoom}
             />
             {/* Keeps the chips readable on a bright picture. */}
