@@ -185,6 +185,11 @@ It is a stylised scene, not a survey of the real farm, and the page says so.
 Any Node host works. For a serverless host such as Vercel:
 
 - Set `DATABASE_URL` to a Postgres database. Without it the data lives in
-  memory and is lost on restart.
+  memory and is lost on restart. On Vercel it is worse than that: the site is
+  split into several functions and each has its own memory. On 10 December
+  2026 an order placed on the first deployment got its code back from
+  `/api/orders`, and then neither `/en/order/<code>` nor the desk's
+  `/api/voice/<token>/state` could see it. The same order on one local process
+  showed up in both.
 - Set `ANTHROPIC_API_KEY`, `HOST_PASSCODE`, `MAHSOOL_SECRET`, `CRON_SECRET` and `NEXT_PUBLIC_SITE_URL`.
 - Point a cron job at `/api/agents/tick` as a safety net for events that were not handled in-request.
