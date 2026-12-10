@@ -5,6 +5,8 @@ The farmer sends a voice note. The agent does the rest, and asks before anything
 
 Tatweer Hackathon, Edition 2 · Track 2 (Community) · Team Last Commit
 
+**Live:** https://mahsool.vercel.app (demo farms only; read [what is not there yet](#what-is-not-there-yet) before you order on it)
+
 ## The problem
 
 Family date farms in Liwa sell face to face, at festival stalls and at the farm
@@ -64,6 +66,13 @@ We would rather say this here than have you find it.
   as demo in the database and on screen, their customers are never messaged,
   and their orders are not counted as real anywhere. Bringing real Liwa farms on
   is the work of the coming week (see [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md)).
+- **The live link is for looking around.** https://mahsool.vercel.app went up on
+  10 December 2026 without a shared database. The host runs the site as
+  separate functions and each one keeps its own data in memory, so an order
+  placed there is answered but not kept: its tracking page and the farmer's
+  desk do not see it (we tried it the same day). The agents are also off there
+  until the API key is added. Both work when the site runs as one process, as
+  in [Run it](#run-it). A hosted Postgres is the next step.
 - **No online payment.** Orders are cash on delivery or bank transfer, settled
   between the customer and the farm. No payment is simulated.
 - **The agents need a Claude API key.** Without one the shop still works and
