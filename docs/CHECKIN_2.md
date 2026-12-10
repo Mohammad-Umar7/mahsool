@@ -1,38 +1,41 @@
 # Check-in 2: plan and first piece of work
 
-Due 10 December 2026, 23:59 UAE time. Brought up to date on 10 December.
+Due 10 December 2026, 23:59 UAE time. Submitted on 10 December at 20:17.
 
 - Repository: https://github.com/Mohammad-Umar7/mahsool
 - First piece of work: https://mahsool.vercel.app
 
-## The plan, as written for the form
+## The plan, as submitted
 
-Mahsool gives each family date farm in Liwa, Al Dhafra an AI agent that runs its online shop, so the farm keeps selling to visitors after the festival ends.
+Saved on the Tatweer dashboard for Track 2 (Community) on 10 December 2026 at 20:17 UAE time, 1,992 of 2,000 characters.
 
-**What we are building**
+> Mahsool is a free online shop that a family date farm in Liwa runs by voice. These farms sell at festival stalls and at the farm gate. A visitor buys once and drives home, and the sale ends there. With Mahsool the farmer sends a voice note in Gulf Arabic, and a visitor who scanned its QR code at the stall can order again from home.
+>
+> Five AI agents share the shop work: routing, listings and stock, orders and visits, harvest messages, and a visitor's questions. For our example voice note, "I packed thirty cartons of Sukkari, a kilo each, 42 dirhams", the result is a draft listing in Arabic and English. Nothing goes on sale and no message goes out until the farmer says yes. That rule is in code, not in a prompt.
+>
+> Built so far (working prototype, link below):
+> - The shop in Arabic and English, with checkout and order tracking
+> - The farmer's voice desk, with a yes or no on everything the agents prepare
+> - Stall QR codes, and a 3D date farm a visitor can walk through
+> - Farmers' own photos, with the location data removed
+> - A page for our team to add a real farm and print its QR code
+> - 90 automated tests, and 10 of 10 scripted scenarios passed with the live model
+>
+> The farms on it are demo farms. On the live link the agents are off and orders are not saved yet.
+>
+> Next steps:
+> 1. Put a database and the agents on the live link.
+> 2. Agree with two farm owners in Liwa. Print each farm's QR code for its stall.
+> 3. By 15 December, test with a farmer and a visitor. The farmer sends a voice note, then approves, changes or refuses the listing. The visitor scans the code and orders.
+> 4. Count real orders only and report them, even if there are few.
+> 5. Have native speakers check the Arabic the agents write.
+> 6. Fix what they find unclear, then submit the app, evidence and demo video by 19 December.
+>
+> If no farm joins in time, we will submit the user tests and a clearly labelled demo.
+>
+> Success means a farmer lists a product by voice without help, and a visitor orders it after going home.
 
-- The farmer sends a voice note in Gulf Arabic. Five agents share the work: routing what he said, listings and stock, orders and visits, harvest messages, and helping a visitor choose. Nothing goes on sale and no message goes out without the farmer's yes. Those rules are plain code, not prompts.
-- A visitor scans the farm's QR code at the stall, opens the farm page (shop, a 3D walk of a date farm, visit requests), orders again from home, and can ask to hear when the next harvest is packed.
-- A host page lets our team add a real farm, hand the farmer his private link and print his stall QR.
-
-**Done so far (public repo, live link)**
-
-Shop in Arabic and English with cart, checkout and order tracking. The farmer's voice desk with yes/no approvals. The five agents on the Claude API, with a trace of every step. Stall QR codes. The 3D farm. Farmers' own photos. Host page. 90 automated tests, and 10 of 10 scripted scenarios passed against the live model on 6 Dec.
-
-**Not done yet**
-
-No real farm is on it. It runs with demo farms, marked as demo everywhere. The live link is for looking around: it has no shared database yet, so an order placed there is not kept, and its agents are off until we add the API key. Both work on our own machines.
-
-**Steps**
-
-1. 11 Dec: shared database and agents on the live link.
-2. 11 to 13 Dec: bring two real Liwa farms on. Each farmer sends a first voice note and approves his first listing.
-3. 13 to 14 Dec: real visitors order from them. We fix what trips people up.
-4. 15 Dec: Milestone 3. Working core tested with at least two real people; the host page counts only real orders.
-5. 16 to 18 Dec: video, slides, existing-solutions note, AI tools note.
-6. 19 Dec: final submission.
-
-AI tools: Claude API in the product; Claude Code and ChatGPT images in the build ([AI_TOOLS.md](AI_TOOLS.md)).
+AI tools are not named in the plan for lack of room. They are listed in [AI_TOOLS.md](AI_TOOLS.md): the Claude API in the product, Claude Code and ChatGPT image generation in the build.
 
 ## What is done
 
@@ -62,8 +65,8 @@ The plan written on 6 December had the site deployed with a database by 8 Decemb
 | By | What |
 |---|---|
 | 11 Dec | Shared database and agents on the live link. Start contacting farms |
-| 11–13 Dec | Two real farms on: farmer's link sent, first voice note, first listing approved |
-| 13–14 Dec | Real visitors order. Fix what trips people up. Collect consented quotes and screen recordings |
+| 11–14 Dec | Two real farms on: farmer's link sent, stall QR printed, first voice note, first listing approved. Native speakers check the agents' Arabic |
+| By 15 Dec | A farmer and a visitor test it. Real orders counted and reported, even if few. Collect consented quotes and screen recordings |
 | 15 Dec | Milestone 3: working core tested with at least two real people, with the host page as evidence |
 | 16–18 Dec | Video (3 minutes), slides (8), what-already-exists note, AI tools note, partnership message |
 | 19 Dec | Final submission |
