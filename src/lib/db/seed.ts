@@ -30,7 +30,15 @@ export async function seedIfEmpty(db: Db): Promise<boolean> {
   if (process.env.MAHSOOL_SEED === "off") return false;
   const [row] = await db.select({ n: count() }).from(farms);
   if ((row?.n ?? 0) > 0) return false;
-  await seedDemo(db);
+  try {
+    await seedDemo(db);
+  } catch (error) {
+    // Two servers starting at once on an empty hosted database both get here.
+    // The seed is one transaction, so the loser leaves nothing behind.
+    const [again] = await db.select({ n: count() }).from(farms);
+    if ((again?.n ?? 0) > 0) return false;
+    throw error;
+  }
   return true;
 }
 
