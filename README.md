@@ -5,7 +5,7 @@ The farmer sends a voice note. The agent does the rest, and asks before anything
 
 Tatweer Hackathon, Edition 2 · Track 2 (Community) · Team Last Commit
 
-**Live:** https://mahsool.vercel.app (demo farms only; read [what is not there yet](#what-is-not-there-yet) before you order on it)
+**Live:** https://mahsool.vercel.app (demo farms only: the shop, the orders and the agents work, the farms are not real yet)
 
 ## The problem
 
@@ -66,13 +66,13 @@ We would rather say this here than have you find it.
   as demo in the database and on screen, their customers are never messaged,
   and their orders are not counted as real anywhere. Bringing real Liwa farms on
   is the work of the coming week (see [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md)).
-- **The live link is for looking around.** https://mahsool.vercel.app went up on
-  10 December 2026 without a shared database. The host runs the site as
-  separate functions and each one keeps its own data in memory, so an order
-  placed there is answered but not kept: its tracking page and the farmer's
-  desk do not see it (we tried it the same day). The agents are also off there
-  until the API key is added. Both work when the site runs as one process, as
-  in [Run it](#run-it). A hosted Postgres is the next step.
+- **The live link has only demo farms.** https://mahsool.vercel.app has had a
+  hosted Postgres database and live agents since 14 December 2026. That day an
+  order placed on it was kept, showed on its tracking page and on the farmer's
+  desk, and got the order agent's message; a typed Arabic note became a draft
+  listing that went on sale after a yes. From 10 to 14 December the same link
+  kept nothing, because it had no database. Anyone who has the link can talk to
+  the demo farms' agents.
 - **No online payment.** Orders are cash on delivery or bank transfer, settled
   between the customer and the farm. No payment is simulated.
 - **The agents need a Claude API key.** Without one the shop still works and
@@ -139,7 +139,7 @@ Postgres (PGlite) in `./.data` and seeds the demo farms on first start.
 | Command | What it does |
 |---|---|
 | `npm run dev` | The app, on port 3000 |
-| `npm test` | 90 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk, the picture library, farmers' photos |
+| `npm test` | 94 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk, the picture library, farmers' photos |
 | `npm run typecheck` / `npm run lint` | TypeScript strict, ESLint |
 | `npm run evals` | Ten scenarios against the real model, checked in the database. Needs a key and spends tokens |
 | `npm run db:seed` | Put the demo farms back as they were. Real farms are untouched |
