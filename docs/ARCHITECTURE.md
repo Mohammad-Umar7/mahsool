@@ -193,3 +193,11 @@ Any Node host works. For a serverless host such as Vercel:
   showed up in both.
 - Set `ANTHROPIC_API_KEY`, `HOST_PASSCODE`, `MAHSOOL_SECRET`, `CRON_SECRET` and `NEXT_PUBLIC_SITE_URL`.
 - Point a cron job at `/api/agents/tick` as a safety net for events that were not handled in-request.
+
+The live site, https://mahsool.vercel.app, is set up this way since 14 December
+2026. Its functions run in Frankfurt ([`vercel.json`](../vercel.json)) next to a
+Neon Postgres database in the same region, connected from Vercel's Storage page,
+which sets `DATABASE_URL`. Vercel calls `/api/agents/tick` once a day. On start
+a server takes a lock before it applies a migration, so two servers starting
+together do not both apply it. The order test that failed on 10 December passes
+now: the tracking page and the desk both show the order.
