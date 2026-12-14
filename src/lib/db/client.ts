@@ -7,6 +7,7 @@ import postgres from "postgres";
 import { runMigrations } from "./migrate";
 import * as schema from "./schema";
 import { seedIfEmpty } from "./seed";
+import { cleanDatabaseUrl } from "./url";
 
 /**
  * One database type for the whole app. Postgres in production, PGlite
@@ -49,11 +50,12 @@ function wantsMemory(): boolean {
 }
 
 async function open(): Promise<Db> {
-  const url = process.env.DATABASE_URL;
-  if (url) {
+  const raw = process.env.DATABASE_URL;
+  if (raw) {
+    const url = cleanDatabaseUrl(raw);
     holder.mode = "postgres";
     // Migrations need BEGIN and COMMIT on the same connection.
-    const migrator = postgres(url, { max: 1, prepare: false, onnotice: () => {} });
+    const migrator = postgres(url, { max: 1, prepare: false, connect_timeout: 15, onnotice: () => {} });
     try {
       await runMigrations({
         exec: async (sql) => {
@@ -64,7 +66,9 @@ async function open(): Promise<Db> {
     } finally {
       await migrator.end({ timeout: 5 });
     }
-    const client = postgres(url, { max: 5, prepare: false, onnotice: () => {} });
+    // A serverless host pauses a server between requests; a connection left
+    // idle that long is dead when it wakes, so let idle ones go quickly.
+    const client = postgres(url, { max: 5, prepare: false, idle_timeout: 20, connect_timeout: 15, onnotice: () => {} });
     const db = drizzlePostgres(client, { schema }) as unknown as Db;
     await seedIfEmpty(db);
     return db;
