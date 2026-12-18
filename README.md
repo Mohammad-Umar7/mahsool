@@ -185,6 +185,7 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md): bringing a real farm on and testing with real people
 - [docs/CHECKIN_2.md](docs/CHECKIN_2.md): plan and first piece of work
 - [docs/USER_TESTS.md](docs/USER_TESTS.md): the two people who tested the shop, and what changed
+- [docs/SIMULATED_SURVEY.md](docs/SIMULATED_SURVEY.md): a simulated survey of 50 AI personas, not real people, to rank likely problems
 
 ## AI use
 
