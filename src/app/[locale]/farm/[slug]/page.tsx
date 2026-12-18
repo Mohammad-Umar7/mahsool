@@ -10,9 +10,10 @@ import { Chip } from "@/components/ui/chip";
 import { Reveal } from "@/components/ui/reveal";
 import { agentsOnline } from "@/lib/agents/model";
 import { getDb } from "@/lib/db/client";
-import { getFarmBySlug } from "@/lib/db/queries/farms";
+import { getFarmBySlug, listPriceGuideListings } from "@/lib/db/queries/farms";
 import { bookableDays, MAX_PARTY, takenSlots } from "@/lib/db/queries/visits";
 import { getVariety, STAGE_LABELS } from "@/lib/domain/dates";
+import { buildPriceGuide, filsPerKg, priceStanding } from "@/lib/domain/price-guide";
 import { getVillage } from "@/lib/domain/liwa";
 import { fill, getDictionary, pick, resolveLocale } from "@/lib/i18n";
 import { qrMatrix } from "@/lib/qr/matrix";
@@ -57,6 +58,13 @@ export default async function FarmPage({ params, searchParams }: { params: Param
   const stallUrl = `${await siteOrigin()}/${locale}/s/${farm.stallCode}`;
   const taken = farm.offersVisits ? await takenSlots(db, farm.id) : [];
   const fromStall = from === "stall";
+  const priceGuide = buildPriceGuide(await listPriceGuideListings(db), { demo: farm.isDemo });
+  const guideFor = (product: (typeof products)[number]) => {
+    const range = product.variety ? priceGuide.get(product.variety) : undefined;
+    if (!range || !product.weightGrams || product.weightGrams <= 0) return null;
+    const perKgFils = filsPerKg(product.priceFils, product.weightGrams);
+    return { ...range, perKgFils, standing: priceStanding(perKgFils, range), demo: farm.isDemo };
+  };
 
   const shopFarm = {
     id: farm.id,
@@ -86,6 +94,7 @@ export default async function FarmPage({ params, searchParams }: { params: Param
           stock: product.stock,
           byAgent: product.updatedBy.startsWith("run_"),
           photoId: product.photoId,
+          guide: product.kind === "dates" ? guideFor(product) : null,
         }),
       ),
   })).filter((group) => group.items.length > 0);

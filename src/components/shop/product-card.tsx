@@ -8,6 +8,7 @@ import { STAGE_LABELS, type DateStage } from "@/lib/domain/dates";
 import { fill, pick } from "@/lib/i18n";
 import { cn } from "@/lib/utils/cn";
 import { productPicture } from "@/lib/domain/pictures";
+import type { PriceStanding } from "@/lib/domain/price-guide";
 import { formatAed } from "@/lib/utils/money";
 import { FarmPhoto } from "./farm-photo";
 import { Picture } from "./picture";
@@ -29,6 +30,18 @@ export type ShopProduct = {
   byAgent: boolean;
   /** The farmer's own photo of it, when he added one. */
   photoId: string | null;
+  /** Where its price per kilo sits among other farms' prices for the same date. */
+  guide?: ProductPriceGuide | null;
+};
+
+export type ProductPriceGuide = {
+  perKgFils: number;
+  minFilsPerKg: number;
+  maxFilsPerKg: number;
+  farms: number;
+  standing: PriceStanding;
+  /** True when the range comes from demo farms. */
+  demo: boolean;
 };
 
 export type ShopFarm = { id: string; slug: string; nameEn: string; nameAr: string; deliveryFils: number; isDemo: boolean };
@@ -86,6 +99,8 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
         </p>
         <p className="mt-3 text-xs text-mute">{product.byAgent ? copy.listedByAgent : copy.listedByFarmer}</p>
 
+        {product.guide ? <PriceGuideNote guide={product.guide} /> : null}
+
         <div className="mt-5 flex items-end justify-between gap-3">
           <div>
             <p className="whitespace-nowrap font-display text-2xl font-semibold tracking-tight">{formatAed(product.priceFils, locale)}</p>
@@ -139,5 +154,34 @@ export function ProductCard({ product, farm }: { product: ShopProduct; farm: Sho
         </div>
       </div>
     </article>
+  );
+}
+
+/** The price guide under a date listing: its price per kilo against the range on Mahsool. */
+function PriceGuideNote({ guide }: { guide: ProductPriceGuide }) {
+  const { t, locale } = useI18n();
+  const copy = t.shop.farm;
+  return (
+    <div className="mt-4 rounded-2xl bg-ink/[0.04] p-3 text-sm leading-relaxed">
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="font-medium text-ink">{fill(copy.perKg, { price: formatAed(guide.perKgFils, locale) })}</span>
+        <span
+          className={cn(
+            "rounded-full px-2 py-0.5 text-xs font-medium",
+            guide.standing === "high" ? "bg-sun-100 text-ink" : "bg-palm-600/10 text-palm-600",
+          )}
+        >
+          {copy.standing[guide.standing]}
+        </span>
+      </p>
+      <p className="mt-1 text-mute">
+        {fill(copy.guide, {
+          min: formatAed(guide.minFilsPerKg, locale),
+          max: formatAed(guide.maxFilsPerKg, locale),
+          n: guide.farms,
+        })}{" "}
+        {guide.demo ? copy.guideDemo : null}
+      </p>
+    </div>
   );
 }
