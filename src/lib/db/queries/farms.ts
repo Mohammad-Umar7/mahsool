@@ -1,4 +1,5 @@
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import type { GuideListing } from "@/lib/domain/price-guide";
 import type { DbOrTx } from "../client";
 import { farms, harvestUpdates, products, type Farm, type HarvestUpdate, type Product } from "../schema";
 
@@ -92,6 +93,24 @@ async function loadFarmPage(db: DbOrTx, farm: Farm): Promise<FarmPage> {
       .limit(3),
   ]);
   return { farm: toPublicFarm(farm), products: items, harvest };
+}
+
+/**
+ * Live date listings on live farms, for the price guide. Only what the guide
+ * needs: no names, no stock, nothing private.
+ */
+export async function listPriceGuideListings(db: DbOrTx): Promise<GuideListing[]> {
+  return db
+    .select({
+      farmId: products.farmId,
+      isDemo: farms.isDemo,
+      variety: products.variety,
+      weightGrams: products.weightGrams,
+      priceFils: products.priceFils,
+    })
+    .from(products)
+    .innerJoin(farms, eq(products.farmId, farms.id))
+    .where(and(eq(farms.status, "live"), eq(products.status, "live"), eq(products.kind, "dates")));
 }
 
 /** Every product of a farm, including drafts. For the farmer and the agents. */
