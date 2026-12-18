@@ -1,0 +1,502 @@
+[
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 59,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "high",
+  "situation": "his workers pack the boxes",
+  "id": "M01"
+ },
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 53,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "his workers pack the boxes",
+  "id": "M02"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 34,
+  "first_language": "Arabic (Egyptian)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "worried about paying too much as a foreigner",
+  "id": "M03"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 38,
+  "first_language": "Malayalam",
+  "reads": "English",
+  "phone_skill": "medium",
+  "situation": "worried about paying too much as a foreigner",
+  "id": "M04"
+ },
+ {
+  "segment": "tourist",
+  "who": "Tourist at the Liwa Date Festival",
+  "age": 58,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "medium",
+  "situation": "cannot carry much luggage home",
+  "id": "M05"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 30,
+  "first_language": "Tagalog",
+  "reads": "English",
+  "phone_skill": "high",
+  "situation": "buys dates as gifts for colleagues",
+  "id": "M06"
+ },
+ {
+  "segment": "producer",
+  "who": "Home producer of dibs, sweets or palm crafts, from a farm family",
+  "age": 52,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "makes dibs and maamoul at home",
+  "id": "M07"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 32,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "wants to buy from the same farm again",
+  "id": "M08"
+ },
+ {
+  "segment": "stall",
+  "who": "Festival stall worker selling for a farm",
+  "age": 45,
+  "first_language": "Urdu",
+  "reads": "Urdu",
+  "phone_skill": "medium",
+  "situation": "stands at the stall 12 hours a day",
+  "id": "M09"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 33,
+  "first_language": "Tagalog",
+  "reads": "English",
+  "phone_skill": "medium",
+  "situation": "worried about paying too much as a foreigner",
+  "id": "M10"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 49,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "wants to buy from the same farm again",
+  "id": "M11"
+ },
+ {
+  "segment": "family_helper",
+  "who": "Young family member who would run the farm's phone",
+  "age": 25,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "answers WhatsApp for his father's farm",
+  "id": "M12"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 30,
+  "first_language": "Arabic (Egyptian)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "worried about paying too much as a foreigner",
+  "id": "M13"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 43,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "buys Khalas in bulk for Ramadan",
+  "id": "M14"
+ },
+ {
+  "segment": "producer",
+  "who": "Home producer of dibs, sweets or palm crafts, from a farm family",
+  "age": 26,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "makes dibs and maamoul at home",
+  "id": "M15"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 44,
+  "first_language": "Urdu",
+  "reads": "Urdu and English",
+  "phone_skill": "high",
+  "situation": "has never been to Liwa",
+  "id": "M16"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 49,
+  "first_language": "Hindi",
+  "reads": "English",
+  "phone_skill": "high",
+  "situation": "worried about paying too much as a foreigner",
+  "id": "M17"
+ },
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 61,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "high",
+  "situation": "a buyer once asked for a delivery he could not arrange",
+  "id": "M18"
+ },
+ {
+  "segment": "family_helper",
+  "who": "Young family member who would run the farm's phone",
+  "age": 26,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "studies business at university",
+  "id": "M19"
+ },
+ {
+  "segment": "gift_buyer",
+  "who": "Office or corporate buyer ordering date gift boxes",
+  "age": 44,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "orders 50 to 200 gift boxes before Eid",
+  "id": "M20"
+ },
+ {
+  "segment": "gift_buyer",
+  "who": "Office or corporate buyer ordering date gift boxes",
+  "age": 34,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "medium",
+  "situation": "needs an invoice and delivery to an office",
+  "id": "M21"
+ },
+ {
+  "segment": "producer",
+  "who": "Home producer of dibs, sweets or palm crafts, from a farm family",
+  "age": 37,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "sells through Instagram and family contacts",
+  "id": "M22"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 25,
+  "first_language": "Urdu",
+  "reads": "Urdu and English",
+  "phone_skill": "high",
+  "situation": "worried about paying too much as a foreigner",
+  "id": "M23"
+ },
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 40,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "his workers pack the boxes",
+  "id": "M24"
+ },
+ {
+  "segment": "stall",
+  "who": "Festival stall worker selling for a farm",
+  "age": 27,
+  "first_language": "Arabic (Sudanese)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "stands at the stall 12 hours a day",
+  "id": "M25"
+ },
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 62,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "his workers pack the boxes",
+  "id": "M26"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 34,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "visits the Liwa Date Festival every year",
+  "id": "M27"
+ },
+ {
+  "segment": "family_helper",
+  "who": "Young family member who would run the farm's phone",
+  "age": 23,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "studies business at university",
+  "id": "M28"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 44,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "high",
+  "situation": "buys dates as gifts for colleagues",
+  "id": "M29"
+ },
+ {
+  "segment": "gift_buyer",
+  "who": "Office or corporate buyer ordering date gift boxes",
+  "age": 47,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "orders 50 to 200 gift boxes before Eid",
+  "id": "M30"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 29,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "buys Khalas in bulk for Ramadan",
+  "id": "M31"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 47,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "takes the family to farms in winter",
+  "id": "M32"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 46,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "buys Khalas in bulk for Ramadan",
+  "id": "M33"
+ },
+ {
+  "segment": "visitor_expat",
+  "who": "Expat resident in the UAE",
+  "age": 27,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "high",
+  "situation": "worried about paying too much as a foreigner",
+  "id": "M34"
+ },
+ {
+  "segment": "tourist",
+  "who": "Tourist at the Liwa Date Festival",
+  "age": 49,
+  "first_language": "English",
+  "reads": "English",
+  "phone_skill": "high",
+  "situation": "in the UAE for one week",
+  "id": "M35"
+ },
+ {
+  "segment": "stall",
+  "who": "Festival stall worker selling for a farm",
+  "age": 37,
+  "first_language": "Bengali",
+  "reads": "Bengali, some spoken Arabic",
+  "phone_skill": "high",
+  "situation": "stands at the stall 12 hours a day",
+  "id": "M36"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 54,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "wants to buy from the same farm again",
+  "id": "M37"
+ },
+ {
+  "segment": "producer",
+  "who": "Home producer of dibs, sweets or palm crafts, from a farm family",
+  "age": 51,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "weaves palm-frond baskets",
+  "id": "M38"
+ },
+ {
+  "segment": "gift_buyer",
+  "who": "Office or corporate buyer ordering date gift boxes",
+  "age": 34,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "orders 50 to 200 gift boxes before Eid",
+  "id": "M39"
+ },
+ {
+  "segment": "tourist",
+  "who": "Tourist at the Liwa Date Festival",
+  "age": 31,
+  "first_language": "Chinese (Mandarin)",
+  "reads": "Chinese, little English",
+  "phone_skill": "medium",
+  "situation": "cannot carry much luggage home",
+  "id": "M40"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 30,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "takes the family to farms in winter",
+  "id": "M41"
+ },
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 48,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "high",
+  "situation": "a buyer once asked for a delivery he could not arrange",
+  "id": "M42"
+ },
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 47,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "medium",
+  "situation": "has never sold online",
+  "id": "M43"
+ },
+ {
+  "segment": "family_helper",
+  "who": "Young family member who would run the farm's phone",
+  "age": 27,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "answers WhatsApp for his father's farm",
+  "id": "M44"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 62,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "medium",
+  "situation": "buys Khalas in bulk for Ramadan",
+  "id": "M45"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 31,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "takes the family to farms in winter",
+  "id": "M46"
+ },
+ {
+  "segment": "producer",
+  "who": "Home producer of dibs, sweets or palm crafts, from a farm family",
+  "age": 32,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "makes dibs and maamoul at home",
+  "id": "M47"
+ },
+ {
+  "segment": "visitor_uae",
+  "who": "Emirati visitor from Abu Dhabi or Dubai who buys dates for the family",
+  "age": 32,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic and English",
+  "phone_skill": "high",
+  "situation": "wants to buy from the same farm again",
+  "id": "M48"
+ },
+ {
+  "segment": "farmer",
+  "who": "Family date-farm owner in Liwa who sells at the festival",
+  "age": 62,
+  "first_language": "Arabic (Emirati)",
+  "reads": "Arabic",
+  "phone_skill": "low",
+  "situation": "sells 2 tonnes a season, mostly at the stall",
+  "id": "M49"
+ },
+ {
+  "segment": "tourist",
+  "who": "Tourist at the Liwa Date Festival",
+  "age": 48,
+  "first_language": "Chinese (Mandarin)",
+  "reads": "Chinese, little English",
+  "phone_skill": "medium",
+  "situation": "cannot carry much luggage home",
+  "id": "M50"
+ }
+]

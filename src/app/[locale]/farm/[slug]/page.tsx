@@ -10,9 +10,10 @@ import { Chip } from "@/components/ui/chip";
 import { Reveal } from "@/components/ui/reveal";
 import { agentsOnline } from "@/lib/agents/model";
 import { getDb } from "@/lib/db/client";
-import { getFarmBySlug } from "@/lib/db/queries/farms";
+import { getFarmBySlug, listPriceGuideListings } from "@/lib/db/queries/farms";
 import { bookableDays, MAX_PARTY, takenSlots } from "@/lib/db/queries/visits";
 import { getVariety, STAGE_LABELS } from "@/lib/domain/dates";
+import { buildPriceGuide, filsPerKg, priceStanding } from "@/lib/domain/price-guide";
 import { getVillage } from "@/lib/domain/liwa";
 import { fill, getDictionary, pick, resolveLocale } from "@/lib/i18n";
 import { qrMatrix } from "@/lib/qr/matrix";
@@ -57,6 +58,13 @@ export default async function FarmPage({ params, searchParams }: { params: Param
   const stallUrl = `${await siteOrigin()}/${locale}/s/${farm.stallCode}`;
   const taken = farm.offersVisits ? await takenSlots(db, farm.id) : [];
   const fromStall = from === "stall";
+  const priceGuide = buildPriceGuide(await listPriceGuideListings(db), { demo: farm.isDemo });
+  const guideFor = (product: (typeof products)[number]) => {
+    const range = product.variety ? priceGuide.get(product.variety) : undefined;
+    if (!range || !product.weightGrams || product.weightGrams <= 0) return null;
+    const perKgFils = filsPerKg(product.priceFils, product.weightGrams);
+    return { ...range, perKgFils, standing: priceStanding(perKgFils, range), demo: farm.isDemo };
+  };
 
   const shopFarm = {
     id: farm.id,
@@ -86,6 +94,7 @@ export default async function FarmPage({ params, searchParams }: { params: Param
           stock: product.stock,
           byAgent: product.updatedBy.startsWith("run_"),
           photoId: product.photoId,
+          guide: product.kind === "dates" ? guideFor(product) : null,
         }),
       ),
   })).filter((group) => group.items.length > 0);
@@ -255,7 +264,8 @@ export default async function FarmPage({ params, searchParams }: { params: Param
               <div id="visit" className="h-full scroll-mt-24 rounded-3xl border border-line bg-card p-6 sm:p-9">
                 <p className="eyebrow">{copy.visitEyebrow}</p>
                 <h2 className="display-md mt-4">{copy.visitTitle}</h2>
-                <p className="mt-3 mb-7 text-mute">{copy.visitBody}</p>
+                <p className="mt-3 text-mute">{copy.visitBody}</p>
+                <p className="mt-3 mb-7 rounded-2xl bg-palm-600/10 px-4 py-3 text-sm font-medium text-palm-600">{copy.visitCost}</p>
                 <VisitForm farmId={farm.id} days={bookableDays(14)} taken={taken} maxParty={MAX_PARTY} />
               </div>
             </Reveal>

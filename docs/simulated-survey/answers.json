@@ -1,0 +1,1005 @@
+[
+ {
+  "id": "M01",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Spoke the Khalas box, checked the draft, said yes; orders list was clear.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "My workers pack, so I worry orders reach me late and a customer waits.",
+  "request": "Let my packing worker also see orders and tap Packed.",
+  "quote": "I speak it like I tell my son. Good, but I say yes myself."
+ },
+ {
+  "id": "M02",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Typed the listing slowly, then handled an order with the buttons.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Is the AI putting the wrong price on a box? I must check every time.",
+  "request": "Bigger buttons and fewer steps when an order arrives.",
+  "quote": "If it asks me before it sells, fine. I will try one box first."
+ },
+ {
+  "id": "M03",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Ordered 1 kg Dabbas and requested a visit in Arabic; no visit price shown.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Price guide only covers one date, and the visit might cost something unknown.",
+  "request": "Show the price guide on every date and a visit price up front.",
+  "quote": "Nice that it says AED 45 is usual. Why only for Dabbas?"
+ },
+ {
+  "id": "M04",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Found a farm, ordered Dabbas, sent visit request; English was fine.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Demo label makes me unsure the farm is real; no reviews to check.",
+  "request": "Add reviews or real farm photos so I know it is real.",
+  "quote": "Price looks fair but nobody has rated this farm."
+ },
+ {
+  "id": "M05",
+  "segment": "tourist",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "ask_host"
+  ],
+  "task": "partly",
+  "task_note": "Wanted dates shipped abroad; only UAE delivery and a UAE mobile are asked for.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 2,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "I leave in days and need a UAE number; cannot ship home.",
+  "request": "Ship abroad or let me pick up at the stall before flying.",
+  "quote": "I cannot carry boxes on the plane. Can they post it to me?"
+ },
+ {
+  "id": "M06",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "follow"
+  ],
+  "task": "done",
+  "task_note": "Ordered one box, added the harvest alert; checkout simple.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Cash on delivery or bank transfer only; no card feels risky for gifts.",
+  "request": "Take card payment and let me send a box to a colleague.",
+  "quote": "No card, so I have to trust the farm. Fine for one box."
+ },
+ {
+  "id": "M07",
+  "segment": "producer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "partly",
+  "task_note": "Listed dibs by voice; unsure how maamoul with different sizes and a photo is shown.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "My sweets spoil; I do not know how stock and fresh dates are handled.",
+  "request": "Let me set how many days an item lasts and add photos easily.",
+  "quote": "I make it at home. If orders come to my phone, good."
+ },
+ {
+  "id": "M08",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "follow",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Ordered a box and signed up for harvest messages; no way to reorder in one tap.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "Will the farm really confirm and deliver; nobody is rated.",
+  "request": "Show my past order and reorder with one tap.",
+  "quote": "I want the same family farm again, not a new search each time."
+ },
+ {
+  "id": "M09",
+  "segment": "stall",
+  "screens_used": [
+   "home",
+   "farm_page"
+  ],
+  "task": "partly",
+  "task_note": "Pointed visitor to the QR code, but could not read the Arabic or English words to explain.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 1,
+  "q4_value": 3,
+  "q5_trust": 2,
+  "would_use": "maybe",
+  "worry": "I read only Urdu; visitors ask me questions I cannot answer from the page.",
+  "request": "Add Urdu, or a simple picture guide for stall staff.",
+  "quote": "I show the QR. The words I cannot read. Customers ask me and I guess."
+ },
+ {
+  "id": "M10",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout"
+  ],
+  "task": "done",
+  "task_note": "Ordered 1 kg; guide showed AED 45 usual but other dates had no guide.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "I think foreigners pay more; I only see a guide for one date.",
+  "request": "Show a price guide for all dates, not just one.",
+  "quote": "It said usual range for one date. The others, who knows?"
+ },
+ {
+  "id": "M11",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "visit",
+   "follow"
+  ],
+  "task": "done",
+  "task_note": "Easy; ordered Khalas and requested a Friday visit.",
+  "q1_ease": 5,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "Payment after farm confirms is fine, but demo farms mean nothing is real yet.",
+  "request": "Add real farm photos and a phone number to call.",
+  "quote": "Good that I pay the farm directly. I trust farms more than websites."
+ },
+ {
+  "id": "M12",
+  "segment": "family_helper",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Used the desk like WhatsApp; drafted a listing and moved an order to Packed.",
+  "q1_ease": 5,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "Orders and my father's WhatsApp customers will be in two places.",
+  "request": "Send me a phone alert for each new order.",
+  "quote": "This saves me typing the same price over and over on WhatsApp."
+ },
+ {
+  "id": "M13",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "ask_host",
+   "checkout"
+  ],
+  "task": "done",
+  "task_note": "Asked the host about prices in Arabic; ordered 1 kg.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Foreign-resident price worry; the guide covers just Dabbas.",
+  "request": "Show one price for everyone clearly, on every product.",
+  "quote": "The host answered in Arabic nicely. I still want to know I pay the same."
+ },
+ {
+  "id": "M14",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Ordered 1 kg test box; bulk Khalas only as a 3 kg carton at AED 95.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "For Ramadan I need 20 kg; no bulk price or stock shown.",
+  "request": "Add bulk quantities with a discount and show stock left.",
+  "quote": "I buy Khalas by the carton for Ramadan. Tell me a price for twenty."
+ },
+ {
+  "id": "M15",
+  "segment": "producer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Listed dibs by speaking and answered a test order.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "Buyers expect delivery; I do not drive and the flat AED 25 may not cover it.",
+  "request": "Let me choose pick-up only for my items.",
+  "quote": "I make dibs at home. Typing is slow, speaking is easier."
+ },
+ {
+  "id": "M16",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "3d",
+   "checkout",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Walked the 3D grove, ordered, requested visit; no map or directions found.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "I have never been to Liwa; I do not know how far or how to get there.",
+  "request": "Add a map pin and driving time to the farm.",
+  "quote": "The 3D grove is cool. But where is the actual farm?"
+ },
+ {
+  "id": "M17",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout"
+  ],
+  "task": "done",
+  "task_note": "Ordered 1 kg Dabbas; liked the guide, but visit cost unclear.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "I fear paying more as an outsider; one date guide is not enough.",
+  "request": "Show the price guide for all dates and a visit price.",
+  "quote": "AED 45 in the usual range is reassuring, if it is true."
+ },
+ {
+  "id": "M18",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Listed Khalas and handled an order; chose pick-up for far buyers.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "A buyer once wanted a delivery I could not do; flat AED 25 may bring such orders.",
+  "request": "Let me turn delivery off or limit it to some emirates.",
+  "quote": "I decide what I deliver. If I can say no, I will use it."
+ },
+ {
+  "id": "M19",
+  "segment": "family_helper",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Used the desk smoothly; listed and handled an order.",
+  "q1_ease": 5,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "No fees mentioned, so I wonder how Mahsool will earn and if that changes later.",
+  "request": "Show sales totals and a weekly summary for my father.",
+  "quote": "Looks simple. No reviews or sales report, so I cannot prove it works."
+ },
+ {
+  "id": "M20",
+  "segment": "gift_buyer",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout"
+  ],
+  "task": "partly",
+  "task_note": "Could set a large quantity but no company order, invoice or one price for 50 cartons.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 2,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "Need a company invoice, stock for 50, and a delivery date; none shown.",
+  "request": "Add a bulk order form with an invoice and a set delivery date.",
+  "quote": "For fifty boxes I need an invoice and a date, not a cart."
+ },
+ {
+  "id": "M21",
+  "segment": "gift_buyer",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout"
+  ],
+  "task": "partly",
+  "task_note": "Placed an order flow but no invoice and bank transfer only after farm confirms.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 2,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "No invoice or VAT paper for the office; delivery to one address only.",
+  "request": "Give a proper invoice and let me deliver to an office with a date.",
+  "quote": "My finance team wants an invoice. I do not see one."
+ },
+ {
+  "id": "M22",
+  "segment": "producer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Listed Sa'af Liwa sweets by voice; added a photo; order handling was clear.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "Orders from Instagram will not be in the app; I must copy them.",
+  "request": "Give me a farm page link to put in my Instagram bio.",
+  "quote": "I sell on Instagram. A link to my own page would help."
+ },
+ {
+  "id": "M23",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "ask_host",
+   "checkout"
+  ],
+  "task": "done",
+  "task_note": "Ordered 1 kg; used ask host to compare prices.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Foreigner price worry; only one date has a price guide.",
+  "request": "Show a guide on all products, with the date of the price.",
+  "quote": "Fine for English. Show me fair prices for everything."
+ },
+ {
+  "id": "M24",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "partly",
+  "task_note": "Struggled with the speaking button and unsure what to say; typed one listing slowly with help.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 2,
+  "would_use": "maybe",
+  "worry": "I am not good with phones; I fear pressing the wrong button on an order.",
+  "request": "A short Arabic voice guide, or someone to set it up for me.",
+  "quote": "Phones are not my thing. My son must do this for me."
+ },
+ {
+  "id": "M25",
+  "segment": "stall",
+  "screens_used": [
+   "home",
+   "farm_page"
+  ],
+  "task": "done",
+  "task_note": "Showed the QR code on the stall table and the visitor opened the farm page.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 4,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "Visitors may not remember to order later; I cannot see if they did.",
+  "request": "Give me a small card with the QR and farm name.",
+  "quote": "I point to the QR and they scan it. Easy, but I cannot tell who ordered."
+ },
+ {
+  "id": "M26",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "partly",
+  "task_note": "Listed Khalas by voice, but doubted the text it wrote and wanted a worker to check the order buttons.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Speech may mishear my Emirati words, and a wrong price could go on sale.",
+  "request": "A clear screen showing exactly what I said before I press yes.",
+  "quote": "I speak, it writes, fine. But I must see it with my own eyes before it goes."
+ },
+ {
+  "id": "M27",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Ordered a Lulu 1 kg box and sent a visit request with no trouble.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 4,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "Nothing is charged on demo farms, and I cannot tell if a visit costs money.",
+  "request": "Show the visit price, or say clearly if it is free.",
+  "quote": "I come every year. Ordering from the farm after the festival is what I wanted."
+ },
+ {
+  "id": "M28",
+  "segment": "family_helper",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Typed a product and handled a test order with the buttons. Clear.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "I would have to keep checking the desk, as nothing says it tells me about new orders.",
+  "request": "Send a WhatsApp alert when an order or visit request arrives.",
+  "quote": "Good that nothing goes out without my father's yes. I would still want alerts on my phone."
+ },
+ {
+  "id": "M29",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Ordered a box and asked for a visit. Wanted a gift option and did not find one.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "No reviews or real farm photos, and pay on delivery means I trust a stranger.",
+  "request": "Add reviews and real photos of the farm and its dates.",
+  "quote": "Looks nice, but I have no idea who these people are. Where are the reviews?"
+ },
+ {
+  "id": "M30",
+  "segment": "gift_buyer",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "ask_host"
+  ],
+  "task": "failed",
+  "task_note": "No gift box, no bulk price, no invoice. Could not see how to order 50 for an office.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 2,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "I need an invoice and a firm price for 50 boxes, and cash on delivery does not suit a company.",
+  "request": "Let companies request a quote for bulk gift boxes with an invoice.",
+  "quote": "I cannot put a company order through a page made for one box. Who do I call?"
+ },
+ {
+  "id": "M31",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Ordered a 1 kg box and sent a visit request in Arabic with ease.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "Khalas has no price guide, so I do not know whether AED 38 is fair.",
+  "request": "Show the price guide for Khalas too, since I buy it for Ramadan.",
+  "quote": "I buy Khalas by the carton. Tell me if the price is fair before I send money."
+ },
+ {
+  "id": "M32",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "3d",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Walked the 3D grove and sent a visit request for the family. No visit price shown.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "The visit may have a fee, and I only learn it when they call.",
+  "request": "Show the visit fee and what the family gets before I request.",
+  "quote": "The grove walk is nice. I want to know what a visit costs before I bring eight people."
+ },
+ {
+  "id": "M33",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout"
+  ],
+  "task": "done",
+  "task_note": "Ordered one box as a trial. Could not see how to ask for 20 kg or more.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Delivery is AED 25 per order and stock for Ramadan is not shown.",
+  "request": "Let me reserve a large Khalas order ahead for Ramadan.",
+  "quote": "One kilo is a test. For Ramadan I need twenty, and the page does not say if they have it."
+ },
+ {
+  "id": "M34",
+  "segment": "visitor_expat",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "price_guide",
+   "checkout"
+  ],
+  "task": "partly",
+  "task_note": "Price guide reassured me on Dabbas, but no guide for other dates. Did not send a visit request.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "Guide only covers one date, and it says demo farms, so I cannot tell if it is real.",
+  "request": "Show the price guide on every date, with how many farms.",
+  "quote": "Finally a page that tells me I am not overpaying. Just do it for all the dates."
+ },
+ {
+  "id": "M35",
+  "segment": "tourist",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "3d",
+   "checkout",
+   "visit"
+  ],
+  "task": "partly",
+  "task_note": "Sent a visit request, but checkout wanted a UAE mobile and I only have a foreign number.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 2,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "I leave in a week, have no UAE number, and cannot carry dates home.",
+  "request": "Accept foreign phone numbers and say if you can ship abroad.",
+  "quote": "Lovely farm, but I cannot even finish the order. I fly home on Sunday."
+ },
+ {
+  "id": "M36",
+  "segment": "stall",
+  "screens_used": [
+   "home",
+   "farm_page"
+  ],
+  "task": "done",
+  "task_note": "Pointed the visitor to the QR code on the table, which opened the farm page. Cannot read the site myself.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 2,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "I cannot read Arabic or English well, so I cannot explain anything to the visitor.",
+  "request": "Add Bengali or Urdu, or a picture guide for stall workers.",
+  "quote": "The QR works, I can point at it. But I cannot tell the customer what it says."
+ },
+ {
+  "id": "M37",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "follow",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Ordered and followed the order page. No reorder button, so I would type everything again.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "I must re-enter my details every time, and I only pay after the farm confirms.",
+  "request": "Save my details and add a reorder button for the same box.",
+  "quote": "I want my usual box from the same farm. Do not make me type my name again."
+ },
+ {
+  "id": "M38",
+  "segment": "producer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Added a palm basket and its price by typing. Own photos can be added, which matters for crafts.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 4,
+  "would_use": "maybe",
+  "worry": "No price guide for crafts, and baskets are bulky to deliver for AED 25.",
+  "request": "Let me set my own delivery cost for big craft pieces.",
+  "quote": "A basket needs good photos more than dates do. Good that I can add my own."
+ },
+ {
+  "id": "M39",
+  "segment": "gift_buyer",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "ask_host"
+  ],
+  "task": "partly",
+  "task_note": "Ordered a single box. Could not tell if I can enter 50, and there is no invoice or gift packaging.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 3,
+  "q5_trust": 2,
+  "would_use": "maybe",
+  "worry": "Cash or bank transfer for 50 boxes with no invoice, and unclear if stock covers it.",
+  "request": "Give companies a bulk quote, invoice and gift packaging option.",
+  "quote": "Fine for one family box. For 50 office gifts I need an invoice and a promised date."
+ },
+ {
+  "id": "M40",
+  "segment": "tourist",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "3d"
+  ],
+  "task": "failed",
+  "task_note": "Could look at the 3D grove, but cannot read Arabic or English enough to order.",
+  "q1_ease": 1,
+  "q2_price_trust": 2,
+  "q3_language": 1,
+  "q4_value": 1,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "I cannot read the site, and I do not know if anything can be sent to China.",
+  "request": "Add Chinese, or show clearly if the farm ships abroad.",
+  "quote": "The tree walk is pretty but I understand nothing. I cannot buy."
+ },
+ {
+  "id": "M41",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "3d",
+   "visit"
+  ],
+  "task": "done",
+  "task_note": "Picked a Saturday and sunset slot for four people. Easy.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "I cannot tell if winter is a good time for dates, as there is no season calendar.",
+  "request": "Add a season calendar so I know what is ripe when I visit.",
+  "quote": "Slots are clear. I would like to know what is in season when we go."
+ },
+ {
+  "id": "M42",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Listed a product and moved a test order to packed and on the way. Wished I could limit delivery areas.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 4,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "Delivery is AED 25 for everyone, and I could not deliver to some emirates.",
+  "request": "Let me choose which emirates I deliver to, or pickup only.",
+  "quote": "Orders are simple. I just need to say where I can and cannot deliver."
+ },
+ {
+  "id": "M43",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "partly",
+  "task_note": "Typed a product, but unsure how I get paid and who chases cash or bank transfers.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "I have never sold online and fear customers who order then do not pay.",
+  "request": "Explain simply how I get paid and what if the buyer does not.",
+  "quote": "I sell at the stall. Online is new, and I do not want unpaid boxes on my hands."
+ },
+ {
+  "id": "M44",
+  "segment": "family_helper",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "done",
+  "task_note": "Listed a product and updated an order. Could not find where visit requests show up.",
+  "q1_ease": 4,
+  "q2_price_trust": 3,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 4,
+  "would_use": "yes",
+  "worry": "Visit requests say the farm calls to confirm, but the desk shows only orders.",
+  "request": "Show visit requests on the desk next to orders.",
+  "quote": "I handle my father's WhatsApp. This could save me time, if visit requests are on it too."
+ },
+ {
+  "id": "M45",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout"
+  ],
+  "task": "partly",
+  "task_note": "Ordered a box after some slowness. Prefer to phone the farm, and left the visit request.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 2,
+  "would_use": "maybe",
+  "worry": "Cannot ring the farm myself, and I pay by bank transfer to people I have not met.",
+  "request": "Show the farm's phone number so I can call before I pay.",
+  "quote": "At my age I like a phone call. A page that only says the farm calls me back is not enough."
+ },
+ {
+  "id": "M46",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "3d",
+   "price_guide",
+   "checkout",
+   "visit",
+   "ask_host"
+  ],
+  "task": "done",
+  "task_note": "Ordered a box, requested a visit, and asked the host about prices. All smooth.",
+  "q1_ease": 5,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "Demo label makes me wonder how real it is, and there are no ratings.",
+  "request": "Add real farm photos and reviews from past buyers.",
+  "quote": "Easy to use. Show me real photos and what other families say, and I will order."
+ },
+ {
+  "id": "M47",
+  "segment": "producer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "partly",
+  "task_note": "Tried tap and speak to list dibs, but unsure it understood. Typing on the phone is hard for me.",
+  "q1_ease": 3,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 3,
+  "q5_trust": 3,
+  "would_use": "maybe",
+  "worry": "I am not good with phones and fear a wrong price going out.",
+  "request": "Someone to set it up with me at the festival, and read it back.",
+  "quote": "I make the dibs, my hands are for cooking. If I can just speak, it helps."
+ },
+ {
+  "id": "M48",
+  "segment": "visitor_uae",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "checkout",
+   "follow"
+  ],
+  "task": "done",
+  "task_note": "Ordered and followed the order page. Joined the harvest message list to hear first.",
+  "q1_ease": 4,
+  "q2_price_trust": 4,
+  "q3_language": 5,
+  "q4_value": 4,
+  "q5_trust": 3,
+  "would_use": "yes",
+  "worry": "Demo farms charge nothing, and I do not know what happens if stock runs out.",
+  "request": "Save my details and let me reorder the same box.",
+  "quote": "I joined the harvest alert. After that I just want to press reorder."
+ },
+ {
+  "id": "M49",
+  "segment": "farmer",
+  "screens_used": [
+   "farmer_desk"
+  ],
+  "task": "failed",
+  "task_note": "Could not manage the private link and tap and speak on my own. Needed my son.",
+  "q1_ease": 2,
+  "q2_price_trust": 3,
+  "q3_language": 4,
+  "q4_value": 2,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "I sell 2 tonnes at the stall, this feels too small, and I distrust a machine with my prices.",
+  "request": "Have someone from Mahsool set it up for me at the stall.",
+  "quote": "My customers come to the stall. A phone page will not sell my tonnes."
+ },
+ {
+  "id": "M50",
+  "segment": "tourist",
+  "screens_used": [
+   "home",
+   "farm_page",
+   "3d",
+   "price_guide"
+  ],
+  "task": "failed",
+  "task_note": "Read the prices in AED and walked the grove, but cannot read the text and could not order.",
+  "q1_ease": 1,
+  "q2_price_trust": 3,
+  "q3_language": 1,
+  "q4_value": 1,
+  "q5_trust": 2,
+  "would_use": "no",
+  "worry": "I cannot read the site or the checkout, and need a UAE mobile number.",
+  "request": "Add Chinese, and let tourists order for pickup with no local number.",
+  "quote": "Prices are in numbers, I understand those. The rest, no. I cannot carry boxes anyway."
+ }
+]

@@ -49,7 +49,8 @@ flowchart LR
 | A 3D date farm you can walk through: grove, majlis, water tank and channels, drying mats, stall. Pick a bunch, sit in the majlis, change the time of day | "Walk the farm" on a farm page |
 | A stall QR code that opens the farm and remembers that the order came from the stall | `/api/qr/<code>` → `/ar/s/<code>` |
 | Cart, checkout (cash on delivery or bank transfer, no card data), an order page the customer can follow | `/en/cart`, `/en/order/<code>` |
-| Visit requests, one group per slot | on the farm page |
+| A price guide on each date: its price per kilo, and the range other farms on Mahsool ask for the same date (real farms and demo farms are never mixed) | on the farm page |
+| Visit requests, one group per slot, with what a visit costs said up front | on the farm page |
 | "Tell me when the next harvest is ready", with consent text stored and a one-tap unsubscribe | on the farm page |
 | The farmer's desk: one big microphone, the agents' steps shown live, yes/no cards, orders, messages to send | `/ar/voice/<private token>` |
 | The farmer's own photos: one tap on a listing, or on the farm, takes a photo with the phone or picks one. It is made smaller on the phone, its location data is removed, and the shop marks it "Farm photo" | "Shelf" on the farmer's desk |
@@ -139,7 +140,7 @@ Postgres (PGlite) in `./.data` and seeds the demo farms on first start.
 | Command | What it does |
 |---|---|
 | `npm run dev` | The app, on port 3000 |
-| `npm test` | 94 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk, the picture library, farmers' photos |
+| `npm test` | 100 tests: the shop, the guardrails, the agent loop, the agents working together, the farmer's desk, the picture library, farmers' photos, the price guide |
 | `npm run typecheck` / `npm run lint` | TypeScript strict, ESLint |
 | `npm run evals` | Ten scenarios against the real model, checked in the database. Needs a key and spends tokens |
 | `npm run db:seed` | Put the demo farms back as they were. Real farms are untouched |
@@ -183,6 +184,8 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [docs/AI_TOOLS.md](docs/AI_TOOLS.md): which AI tools were used, and for what
 - [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md): bringing a real farm on and testing with real people
 - [docs/CHECKIN_2.md](docs/CHECKIN_2.md): plan and first piece of work
+- [docs/USER_TESTS.md](docs/USER_TESTS.md): the two people who tested the shop, and what changed
+- [docs/SIMULATED_SURVEY.md](docs/SIMULATED_SURVEY.md): a simulated survey of 50 AI personas, not real people, to rank likely problems
 
 ## AI use
 
