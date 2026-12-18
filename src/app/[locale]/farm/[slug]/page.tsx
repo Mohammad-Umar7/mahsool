@@ -264,7 +264,8 @@ export default async function FarmPage({ params, searchParams }: { params: Param
               <div id="visit" className="h-full scroll-mt-24 rounded-3xl border border-line bg-card p-6 sm:p-9">
                 <p className="eyebrow">{copy.visitEyebrow}</p>
                 <h2 className="display-md mt-4">{copy.visitTitle}</h2>
-                <p className="mt-3 mb-7 text-mute">{copy.visitBody}</p>
+                <p className="mt-3 text-mute">{copy.visitBody}</p>
+                <p className="mt-3 mb-7 rounded-2xl bg-palm-600/10 px-4 py-3 text-sm font-medium text-palm-600">{copy.visitCost}</p>
                 <VisitForm farmId={farm.id} days={bookableDays(14)} taken={taken} maxParty={MAX_PARTY} />
               </div>
             </Reveal>

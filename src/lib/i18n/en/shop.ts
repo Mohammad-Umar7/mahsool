@@ -32,6 +32,7 @@ export const shop = {
     visitEyebrow: "Come in person",
     visitTitle: "Sit in the real majlis.",
     visitBody: "One group per slot, so the family can host you properly. The farm calls to confirm.",
+    visitCost: "Mahsool charges nothing for a visit. If the family asks a fee, they tell you when they call to confirm, before you go.",
     followEyebrow: "Next harvest",
     followTitle: "Hear first when the next harvest is packed.",
     followBody: "One message when it is ready. Nothing else, and you can stop any time.",
