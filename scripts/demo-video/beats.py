@@ -1,0 +1,25 @@
+# The narration. "text" is what the subtitles show; "say" is what the voice reads when a name needs a clearer spelling.
+# Both must have the same number of words.
+BEATS = [
+ ("b01", "This July, about eighty thousand people came to the Liwa Dates Festival. Many buy dates from a family farm, at a festival stall. Once. Then they drive home, and the sale ends there.",
+     "This July, about eighty thousand people came to the Leewa Dates Festival. Many buy dates from a family farm, at a festival stall. Once. Then they drive home, and the sale ends there."),
+    ("b02", "The farm has no way to reach them again. And running an online shop takes time and skills a small family farm does not have. So we built Mahsool: a shop the farmer runs by voice.", None),
+ ("b03", "This is the farmer's desk. One private link. No app, and no sign-up. He speaks, or types, in his own Gulf Arabic.", None),
+ ("b04", "Here he says: I packed thirty cartons of Sukkari, a kilo each, forty-two dirhams.", None),
+ ("b05", "Five AI agents share the work. The first one routes the note. The second checks the price against a guardrail written in code, and drafts the listing, in Arabic and in English.", None),
+ ("b06", "But nothing goes on sale yet. Every change waits for the farmer's yes. That rule is in the code, not in a prompt.", None),
+ ("b07", "He taps yes. The listing is live.", None),
+ ("b08", "Now the visitor. At the stall, they scan the farm's QR code, and land on its page, in Arabic or English.", None),
+ ("b09", "Before they come back, they can walk the farm in 3D: the grove, the majlis, the water channels.", None),
+ ("b10", "And here is the Sukkari the farmer listed a minute ago. They add it to the basket,", None),
+ ("b11", "and order from home. Cash on delivery, or bank transfer. No card details, and no account.", None),
+ ("b12", "They get a page that follows the order.", None),
+ ("b13", "Seconds later, the order is on the farmer's desk. The orders agent has already told him what came in, and asks if he accepts.", None),
+ ("b14", "He taps yes.", None),
+ ("b15", "And the visitor's page says: confirmed.", None),
+ ("b16", "Every step each agent takes is logged in a public agent room. And ninety-four automated tests cover the shop and the guardrails.", None),
+ ("b17", "Where it stands today. Mahsool is live. Two people outside our team have tried it. The farms on it are demo farms: no real farm has joined yet.",  None),
+ ("b18", "That is the next step: two farms in Liwa, each with a printed QR code on its stall.",
+         "That is the next step: two farms in Leewa, each with a printed QR code on its stall."),
+ ("b19", "Mahsool. So the harvest doesn't end when the festival does.", None),
+]
