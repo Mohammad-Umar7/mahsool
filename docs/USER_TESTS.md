@@ -56,6 +56,11 @@ farmer's desk.
 Our own check on 14 December is on Bayt Al Dabbas: one order (`MH-6TKYU`,
 confirmed) and one typed Arabic note that became the Sukkari listing after a yes.
 
+The [demo video](demo/README.md) was recorded on the live site later on 19
+December, after these counts were read. It added two more things of ours, on
+Mazra'at Al Waha: a typed note that became a Sukkari listing after a yes, and
+the order `MH-ZVFBN` (confirmed).
+
 ## What has not been tested
 
 - A farmer. Nobody who owns or works on a date farm has used the desk.
