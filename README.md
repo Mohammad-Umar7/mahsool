@@ -9,6 +9,8 @@ Tatweer Hackathon, Edition 2 · Track 2 (Community) · Team Last Commit
 
 **Demo video (2:47):** https://youtu.be/_bunTcTWbCY, recorded on the live site on 19 December 2026. What it shows and how it was made: [docs/demo](docs/demo/README.md)
 
+**Pitch deck (8 slides):** [docs/PITCH_DECK.pdf](docs/PITCH_DECK.pdf)
+
 ## The problem
 
 Family date farms in Liwa sell face to face, at festival stalls and at the farm
@@ -189,6 +191,7 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [docs/AI_TOOLS.md](docs/AI_TOOLS.md): which AI tools were used, and for what
 - [docs/USER_TESTS.md](docs/USER_TESTS.md): who tried it for Milestone 3, what they said, what the database shows
 - [docs/demo](docs/demo/README.md): the demo video, its subtitles, and what to know when you watch it
+- [docs/PITCH_DECK.pdf](docs/PITCH_DECK.pdf): the pitch deck, 8 slides
 - [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md): bringing a real farm on and testing with real people
 - [docs/CHECKIN_2.md](docs/CHECKIN_2.md): plan and first piece of work
 
