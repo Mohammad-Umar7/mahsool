@@ -7,6 +7,8 @@ Tatweer Hackathon, Edition 2 · Track 2 (Community) · Team Last Commit
 
 **Live:** https://mahsool.vercel.app (demo farms only: the shop, the orders and the agents work, the farms are not real yet)
 
+**Demo video (2:47):** https://youtu.be/_bunTcTWbCY, recorded on the live site on 19 December 2026. What it shows and how it was made: [docs/demo](docs/demo/README.md)
+
 ## The problem
 
 Family date farms in Liwa sell face to face, at festival stalls and at the farm
@@ -186,6 +188,7 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [docs/EXISTING_SOLUTIONS.md](docs/EXISTING_SOLUTIONS.md): what already exists, and what is new here
 - [docs/AI_TOOLS.md](docs/AI_TOOLS.md): which AI tools were used, and for what
 - [docs/USER_TESTS.md](docs/USER_TESTS.md): who tried it for Milestone 3, what they said, what the database shows
+- [docs/demo](docs/demo/README.md): the demo video, its subtitles, and what to know when you watch it
 - [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md): bringing a real farm on and testing with real people
 - [docs/CHECKIN_2.md](docs/CHECKIN_2.md): plan and first piece of work
 
@@ -198,7 +201,9 @@ Stated plainly, as the hackathon rules ask:
   Claude Code, Anthropic's coding agent, working under the team's direction.
   The commits are made under a team member's git identity. The product and
   farm illustrations were made with ChatGPT's image generation. A photo a
-  farmer adds is his own, and no AI changes it.
+  farmer adds is his own, and no AI changes it. The demo video was recorded
+  and cut by Claude Code with the scripts in `scripts/demo-video`, and its
+  narration is an AI voice.
 - **Not AI:** the demo farms' text and numbers were written for the demo and are
   flagged as demo. No screenshot, review, order or farmer on this site is
   presented as real unless it is.
