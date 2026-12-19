@@ -64,8 +64,12 @@ We would rather say this here than have you find it.
 
 - **No real farm is on it yet.** The three farms are demo farms. They are flagged
   as demo in the database and on screen, their customers are never messaged,
-  and their orders are not counted as real anywhere. Bringing real Liwa farms on
-  is the work of the coming week (see [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md)).
+  and their orders are not counted as real anywhere. No Liwa farm had joined by
+  the final submission on 19 December 2026. How we would bring one on is in
+  [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md).
+- **Two people outside the team have tried it, and no farmer.** Both used the
+  live link and told us what they thought; neither placed an order. What they
+  said and what the database shows is in [docs/USER_TESTS.md](docs/USER_TESTS.md).
 - **The live link has only demo farms.** https://mahsool.vercel.app has had a
   hosted Postgres database and live agents since 14 December 2026. That day an
   order placed on it was kept, showed on its tracking page and on the farmer's
@@ -181,6 +185,7 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - [docs/AGENTS.md](docs/AGENTS.md): the agents, their tools, the guardrails, the evals
 - [docs/EXISTING_SOLUTIONS.md](docs/EXISTING_SOLUTIONS.md): what already exists, and what is new here
 - [docs/AI_TOOLS.md](docs/AI_TOOLS.md): which AI tools were used, and for what
+- [docs/USER_TESTS.md](docs/USER_TESTS.md): who tried it for Milestone 3, what they said, what the database shows
 - [docs/PILOT_PLAYBOOK.md](docs/PILOT_PLAYBOOK.md): bringing a real farm on and testing with real people
 - [docs/CHECKIN_2.md](docs/CHECKIN_2.md): plan and first piece of work
 
