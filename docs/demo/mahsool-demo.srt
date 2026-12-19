@@ -1,0 +1,199 @@
+1
+00:00:00,535 --> 00:00:05,458
+This July, about eighty thousand people came to the Liwa Dates Festival.
+
+2
+00:00:05,458 --> 00:00:09,401
+Many buy dates from a family farm, at a festival stall.
+
+3
+00:00:09,401 --> 00:00:10,393
+Once.
+
+4
+00:00:10,393 --> 00:00:13,601
+Then they drive home, and the sale ends there.
+
+5
+00:00:14,225 --> 00:00:16,493
+The farm has no way to reach them again.
+
+6
+00:00:16,493 --> 00:00:21,828
+And running an online shop takes time and skills a small family farm does not have.
+
+7
+00:00:21,828 --> 00:00:23,568
+So we built Mahsool:
+
+8
+00:00:23,568 --> 00:00:26,041
+a shop the farmer runs by voice.
+
+9
+00:00:27,190 --> 00:00:29,084
+This is the farmer's desk.
+
+10
+00:00:29,084 --> 00:00:30,347
+One private link.
+
+11
+00:00:30,347 --> 00:00:32,499
+No app, and no sign-up.
+
+12
+00:00:32,499 --> 00:00:36,519
+He speaks, or types, in his own Gulf Arabic.
+
+13
+00:00:36,863 --> 00:00:37,997
+Here he says:
+
+14
+00:00:37,997 --> 00:00:43,189
+I packed thirty cartons of Sukkari, a kilo each, forty-two dirhams.
+
+15
+00:00:44,662 --> 00:00:47,317
+Five AI agents share the work.
+
+16
+00:00:47,317 --> 00:00:49,456
+The first one routes the note.
+
+17
+00:00:49,456 --> 00:00:53,219
+The second checks the price against a guardrail written in code,
+
+18
+00:00:53,219 --> 00:00:56,903
+and drafts the listing, in Arabic and in English.
+
+19
+00:00:57,060 --> 00:00:58,877
+But nothing goes on sale yet.
+
+20
+00:00:58,877 --> 00:01:01,660
+Every change waits for the farmer's yes.
+
+21
+00:01:01,660 --> 00:01:04,675
+That rule is in the code, not in a prompt.
+
+22
+00:01:05,009 --> 00:01:06,208
+He taps yes.
+
+23
+00:01:06,208 --> 00:01:07,882
+The listing is live.
+
+24
+00:01:12,969 --> 00:01:14,219
+Now the visitor.
+
+25
+00:01:14,219 --> 00:01:17,132
+At the stall, they scan the farm's QR code,
+
+26
+00:01:17,132 --> 00:01:20,713
+and land on its page, in Arabic or English.
+
+27
+00:01:21,231 --> 00:01:24,504
+Before they come back, they can walk the farm in 3D:
+
+28
+00:01:24,504 --> 00:01:27,763
+the grove, the majlis, the water channels.
+
+29
+00:01:33,524 --> 00:01:37,416
+And here is the Sukkari the farmer listed a minute ago.
+
+30
+00:01:37,416 --> 00:01:39,064
+They add it to the basket,
+
+31
+00:01:41,153 --> 00:01:42,364
+and order from home.
+
+32
+00:01:42,364 --> 00:01:45,199
+Cash on delivery, or bank transfer.
+
+33
+00:01:45,199 --> 00:01:47,737
+No card details, and no account.
+
+34
+00:01:50,629 --> 00:01:52,947
+They get a page that follows the order.
+
+35
+00:01:54,802 --> 00:01:58,295
+Seconds later, the order is on the farmer's desk.
+
+36
+00:01:58,295 --> 00:02:03,564
+The orders agent has already told him what came in, and asks if he accepts.
+
+37
+00:02:03,923 --> 00:02:05,172
+He taps yes.
+
+38
+00:02:07,379 --> 00:02:09,158
+And the visitor's page says:
+
+39
+00:02:09,158 --> 00:02:10,213
+confirmed.
+
+40
+00:02:12,236 --> 00:02:16,720
+Every step each agent takes is logged in a public agent room.
+
+41
+00:02:16,720 --> 00:02:21,010
+And ninety-four automated tests cover the shop and the guardrails.
+
+42
+00:02:22,342 --> 00:02:23,720
+Where it stands today.
+
+43
+00:02:23,720 --> 00:02:25,202
+Mahsool is live.
+
+44
+00:02:25,202 --> 00:02:27,844
+Two people outside our team have tried it.
+
+45
+00:02:27,844 --> 00:02:30,331
+The farms on it are demo farms:
+
+46
+00:02:30,331 --> 00:02:32,379
+no real farm has joined yet.
+
+47
+00:02:32,698 --> 00:02:34,051
+That is the next step:
+
+48
+00:02:34,051 --> 00:02:38,458
+two farms in Liwa, each with a printed QR code on its stall.
+
+49
+00:02:39,935 --> 00:02:40,863
+Mahsool.
+
+50
+00:02:40,863 --> 00:02:44,367
+So the harvest doesn't end when the festival does.
