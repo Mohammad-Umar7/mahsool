@@ -20,8 +20,10 @@ Without an API key the agents are offline and every screen says so.
 
 | Tool | Used for |
 |---|---|
-| **Claude Code** (Anthropic's coding agent, running Claude Fable 5.2) | Most of the code, tests and documents in this repository, written under the team's direction; also checking pages in a browser and searching the web for the existing-solutions note |
+| **Claude Code** (Anthropic's coding agent, running Claude Fable 5.2) | Most of the code, tests and documents in this repository, written under the team's direction; also checking pages in a browser and searching the web for the existing-solutions note. It also made the demo video (the narration text, the scripts in [`scripts/demo-video`](../scripts/demo-video) that record the live site and cut the film, the subtitles) |
 | **ChatGPT's image generation** (OpenAI) | The 18 pictures in [`src/assets/pictures`](../src/assets/pictures): one for each date variety or kind of product, and three scenes for the demo farms. Made on 8 December 2026 from descriptions we wrote, then resized to 1200 by 800 WebP |
+| **Microsoft Edge text-to-speech** (through the `edge-tts` library, the voice called Andrew) | The narration of the [demo video](demo/README.md). It is a synthetic voice: nobody's voice was recorded or copied. The video's closing card and its YouTube description say so |
+| **Google's speech recognition** (through the `SpeechRecognition` library) | One check on 19 December 2026: turning the narration back into text to look for dropped words |
 
 The pictures are illustrations. None is a photo of a real farm or of a farm's
 own goods, and every page that shows them says so. A real farm is never given
